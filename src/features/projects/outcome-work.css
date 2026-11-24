@@ -17,7 +17,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 0;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
   color: #6e635d;
   text-decoration: none;
@@ -45,7 +45,7 @@
   border: 1px solid #538c60;
   border-radius: 11px;
   color: #4c7656;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 
@@ -57,7 +57,7 @@
   border: 1px solid #f4511e;
   border-radius: 11px;
   color: #cb4d22;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
   cursor: pointer;
 }
@@ -74,7 +74,7 @@
   border: 1px solid #ded3cc;
   border-radius: 999px;
   color: #6f655f;
-  font: 400 9px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
 }
 
 .pw-outcome-details-trigger {
@@ -84,7 +84,7 @@
   border-color: #d5c7bd;
   color: #574a44;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 750;
   cursor: pointer;
   box-shadow: 0 2px 7px rgba(55, 39, 31, 0.045);
@@ -132,7 +132,7 @@
   border-radius: 9px;
   background: #faf8f6;
   color: #8a7e77;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -176,7 +176,7 @@
 .workspace-kicker-row .kicker {
   margin: 0;
   color: #cb4d22;
-  font: 800 8.5px var(--workspace-font-label);
+  font: 800 var(--type-small) var(--workspace-font-label);
   letter-spacing: 0.04em;
 }
 
@@ -192,7 +192,7 @@
 .workspace-desc {
   margin: 6px 0 0 12px;
   color: #8b8079;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 
@@ -207,7 +207,7 @@
 .pw-outcome-detail-delete-btn,
 .pw-delete-outcome-button {
   padding: 4px 10px;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 700;
   border-radius: 7px;
   border: 1px solid #fecaca;
@@ -238,7 +238,7 @@
   align-items: center;
   padding: 3px 7px;
   border-radius: 4px;
-  font: 400 9px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   text-transform: capitalize;
 }
 
@@ -295,7 +295,7 @@
   background: #fff0e9;
   color: #cb4d22;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 850;
   flex-shrink: 0;
 }
@@ -306,14 +306,14 @@
 
 .acceptance-label {
   color: #667085;
-  font: 800 8.5px var(--workspace-font-label);
+  font: 800 var(--type-small) var(--workspace-font-label);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
 .acceptance-text {
   color: #344054;
-  font-size: 11.5px;
+  font-size: var(--type-body);
   font-weight: 650;
   margin-top: 2px;
   line-height: 1.4;
@@ -339,7 +339,7 @@
   background: #ffffff;
   border: 1px solid #e2d9d2;
   border-radius: 9999px;
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #736963;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.02);
   line-height: 1.3;
@@ -353,7 +353,7 @@
 .criterion-check {
   color: #cb4d22;
   font-weight: 900;
-  font-size: 10px;
+  font-size: var(--type-small);
   flex-shrink: 0;
 }
 
@@ -401,14 +401,14 @@
 
 .work-section-head h3 {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 800;
   color: #27221f;
 }
 
 .work-section-head p {
   margin: 3px 0 0;
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #8f847d;
   line-height: 1.4;
 }
@@ -420,7 +420,7 @@
   background: #fffdfa;
   border: 1px solid #d7cec7;
   border-radius: 11px;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
   color: #4d4541;
   cursor: pointer;
@@ -439,7 +439,7 @@
   border-radius: 8px;
   padding: 9px 11px;
   color: #9a4427;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   line-height: 1.45;
   margin-bottom: 11px;
 }
@@ -521,7 +521,7 @@
 }
 
 .outcome-work-form .projects-field span {
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   color: #4b423d;
 }
@@ -538,7 +538,7 @@
   border: 1px solid #ded7d2;
   border-radius: 6px;
   background: #ffffff;
-  font-size: 11px;
+  font-size: var(--type-body);
   color: #2b2522;
   outline: none;
   box-sizing: border-box;
@@ -565,14 +565,14 @@
 
 .outcome-feature-title h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 800;
   color: #2b2522;
 }
 
 .outcome-feature-title p {
   margin: 2px 0 0;
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #9a8f88;
 }
 
@@ -585,7 +585,7 @@
 }
 
 .outcome-task-count {
-  font: 400 9px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #667085;
 }
 
@@ -615,14 +615,14 @@
   gap: 6px;
   padding: 10px 0 7px;
   color: #9a8f88;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   line-height: 1.4;
 }
 
 .feature-empty-tasks strong {
   flex: 0 0 auto;
   color: #665b55;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 750;
 }
 
@@ -656,7 +656,7 @@
 .outcome-task-row > div {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
+  font-size: var(--type-body);
   color: #5e5550;
 }
 
@@ -670,7 +670,7 @@
 }
 
 .outcome-task-status {
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #98a2b3;
   text-transform: capitalize;
   flex-shrink: 0;
@@ -686,7 +686,7 @@
   border: 1px solid #cfbfb5;
   border-radius: 13px;
   color: #81756e;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 700;
   cursor: pointer;
   text-align: center;
@@ -728,7 +728,7 @@
   border-radius: 7px;
   background: #ffffff;
   color: #27221f;
-  font-size: 10px;
+  font-size: var(--type-small);
   letter-spacing: 0.01em;
   outline: none;
   box-sizing: border-box;
@@ -763,9 +763,9 @@
   border-radius: 11px;
   background: transparent;
   color: #756b64;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
-  line-height: 14.7px;
+  line-height: 1.45;
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -784,9 +784,9 @@
   border-radius: 11px;
   background: #cb4d22;
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
-  line-height: 14.7px;
+  line-height: 1.45;
   cursor: pointer;
   box-shadow: 0 2px 3px rgba(58, 41, 33, 0.02);
   transition:
@@ -822,7 +822,7 @@
   border-radius: 8px;
   background: #ffffff;
   color: #27221f;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -838,7 +838,7 @@
 
 .pw-task-add-button {
   padding: 6px 12px;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 700;
   border-radius: 8px;
   border: 1px solid #d9cec6;
@@ -886,8 +886,8 @@
   max-width: none;
   margin: 0;
   color: #98a2b3;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.01em;
 }
 
@@ -910,7 +910,7 @@
   border-radius: 7px;
   background: #fff0e9;
   color: #cb4d22;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -929,7 +929,7 @@
   align-items: center;
   padding: 3px 6px;
   border-radius: 4px;
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   text-transform: capitalize;
 }
 
@@ -952,7 +952,7 @@
 }
 
 .pw-review-outcome-jump {
-  font-size: 11px;
+  font-size: var(--type-body);
   padding: 5px 11px;
   background: #d24b21 !important;
   border-color: #d24b21 !important;
@@ -987,20 +987,20 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 900;
   flex-shrink: 0;
 }
 
 .pw-outcome-accepted-banner strong {
   display: block;
-  font-size: 11.5px;
+  font-size: var(--type-body);
   color: #244f33;
 }
 
 .pw-outcome-accepted-banner p {
   margin: 3px 0 0;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #4b7156;
   line-height: 1.4;
 }
@@ -1017,22 +1017,22 @@
 }
 
 .accepted-outcome-section .work-section-head h3 {
-  font-size: 12.5px;
-  line-height: 17.5px;
+  font-size: var(--type-body);
+  line-height: 1.45;
 }
 
 .accepted-outcome-section .work-section-head p {
   margin-top: 0;
   padding-top: 4px;
-  font-size: 10px;
-  line-height: 14.5px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.01em;
 }
 
 .accepted-outcome-section .output-status.accepted {
   padding: 3px 5px;
-  font-size: 9px;
-  line-height: 12.6px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   background: rgba(80, 116, 90, 0.06);
   border-color: rgba(80, 116, 90, 0.28);
 }
@@ -1060,20 +1060,20 @@
   border-radius: 50%;
   background: #e8f7ec;
   color: #15803d;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 
 .accepted-outcome-section .pw-outcome-accepted-banner strong {
-  font-size: 8px;
-  line-height: 11.2px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.02em;
   color: #315b3c;
 }
 
 .accepted-outcome-section .pw-outcome-accepted-banner p {
   margin-top: 3px;
-  font-size: 6.5px;
-  line-height: 9.1px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.02em;
   color: #6f8575;
 }
@@ -1090,23 +1090,23 @@
 }
 
 .accepted-outcome-section .pw-submission-history-head h4 {
-  font-size: 10.5px;
-  line-height: 14.7px;
+  font-size: var(--type-body);
+  line-height: 1.45;
   color: #554b45;
 }
 
 .accepted-outcome-section .pw-submission-history-head p {
   margin-top: 0;
   padding-top: 2px;
-  font-size: 8px;
-  line-height: 11.2px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.02em;
 }
 
 .accepted-outcome-section .pw-submission-count {
   padding: 5px 7px;
-  font-size: 9px;
-  line-height: 12.6px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1134,7 +1134,7 @@
 
 .accepted-outcome-section .outcome-sub-version-badge {
   color: #9a4b2d;
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 800;
 }
 
@@ -1146,7 +1146,7 @@
   border-radius: 999px;
   background: #f6f1ed;
   color: #6f655f;
-  font: 400 9px/12.6px var(--workspace-font-label);
+  font: 400 var(--type-small)/12.6px var(--workspace-font-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1159,8 +1159,8 @@
 .accepted-outcome-section .outcome-sub-title {
   margin-top: 3px;
   margin-bottom: 0;
-  font-size: 10px;
-  line-height: 14px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   font-weight: 780;
   letter-spacing: 0.01em;
 }
@@ -1168,14 +1168,14 @@
 .accepted-outcome-section .outcome-sub-meta {
   margin: 0;
   padding-top: 3px;
-  font-size: 9.5px;
-  line-height: 13.3px;
+  font-size: var(--type-small);
+  line-height: 1.45;
 }
 
 .accepted-outcome-section .outcome-sub-link {
   padding-top: 6px;
-  font-size: 9.5px;
-  line-height: 13.3px;
+  font-size: var(--type-small);
+  line-height: 1.45;
 }
 
 .outcome-acceptance-history {
@@ -1196,14 +1196,14 @@
 .outcome-acceptance-history h4 {
   margin: 0;
   color: #554b45;
-  font-size: 10.5px;
-  line-height: 14.7px;
+  font-size: var(--type-body);
+  line-height: 1.45;
 }
 
 .outcome-reopen-button {
   min-height: 28px;
   padding: 4px 9px;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 .outcome-acceptance-history details {
@@ -1211,14 +1211,14 @@
   border-top: 1px solid #eee9e5;
   padding-top: 7px;
   color: #71665f;
-  font-size: 9px;
+  font-size: var(--type-small);
   line-height: 1.45;
 }
 
 .outcome-acceptance-history summary {
   cursor: pointer;
   color: #5d514b;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 700;
 }
 
@@ -1245,15 +1245,15 @@
 .outcome-dependency-actions-head h4 {
   margin: 0;
   color: #554b45;
-  font-size: 10.5px;
-  line-height: 14.7px;
+  font-size: var(--type-body);
+  line-height: 1.45;
 }
 
 .outcome-dependency-actions-head p {
   margin: 3px 0 0;
   color: #8a7f78;
-  font-size: 9px;
-  line-height: 13px;
+  font-size: var(--type-small);
+  line-height: 1.45;
 }
 
 .outcome-dependency-action-list {
@@ -1284,9 +1284,9 @@
 .outcome-dependency-action-title {
   min-width: 0;
   color: #342d29;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 750;
-  line-height: 13px;
+  line-height: 1.45;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -1304,7 +1304,7 @@
   border-radius: 999px;
   background: #fff4ee;
   color: #b64b27;
-  font: 400 8px/11px var(--workspace-font-label);
+  font: 400 var(--type-small)/11px var(--workspace-font-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1313,7 +1313,7 @@
   flex: 0 0 auto;
   min-height: 28px;
   padding: 4px 8px;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 /* Output Editor */
@@ -1345,19 +1345,19 @@
 }
 
 .pw-output-current-label {
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #9a8f88;
   text-transform: uppercase;
 }
 
 .pw-output-current-version {
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   color: #4e443f;
 }
 
 .pw-output-current-help {
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #91857e;
 }
 
@@ -1370,7 +1370,7 @@
 
 .field-label {
   color: #667085;
-  font: 400 9px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   text-transform: uppercase;
 }
 
@@ -1381,7 +1381,7 @@
   border-radius: 9px;
   padding: 8px 10px;
   color: #344054;
-  font-size: 11.5px;
+  font-size: var(--type-body);
   outline: none;
   background: #ffffff;
 }
@@ -1406,14 +1406,14 @@
 }
 
 .draft-saved-indicator {
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #4c7656;
   margin-right: auto;
 }
 
 .pw-draft-btn {
   padding: 6px 14px;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   border-radius: 8px;
   border: 1px solid #d9cec6;
@@ -1430,7 +1430,7 @@
 
 .pw-submit-btn {
   padding: 6px 14px;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   border-radius: 8px;
   border: 1px solid #cb4d22;
@@ -1454,7 +1454,7 @@
 
 .field-error-msg {
   display: block;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #cb4d22;
   margin-top: 4px;
 }
@@ -1476,14 +1476,14 @@
 
 .pw-submission-history-head h4 {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   color: #554b45;
 }
 
 .pw-submission-history-head p {
   margin: 2px 0 0;
-  font-size: 9px;
+  font-size: var(--type-small);
   color: #9b9089;
 }
 
@@ -1498,7 +1498,7 @@
   min-height: 30px;
   padding: 6px 11px;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 .pw-submission-count {
@@ -1509,7 +1509,7 @@
   border: 1px solid #ded3cc;
   border-radius: 999px;
   color: #6f655f;
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
 }
 
 .empty-submissions {
@@ -1517,7 +1517,7 @@
   border-radius: 7px;
   padding: 16px;
   color: #98a2b3;
-  font-size: 11px;
+  font-size: var(--type-body);
   text-align: center;
   background: #fff;
 }
@@ -1554,7 +1554,7 @@
 }
 
 .outcome-sub-version-badge {
-  font: 800 9.5px var(--workspace-font-label);
+  font: 800 var(--type-small) var(--workspace-font-label);
   color: #514741;
 }
 
@@ -1562,7 +1562,7 @@
   display: inline-block;
   padding: 2px 5px;
   border-radius: 3px;
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
 }
 
 .outcome-sub-status-badge.for_review {
@@ -1580,7 +1580,7 @@
 
 .outcome-sub-title {
   display: block;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
   color: #514741;
   margin-bottom: 3px;
@@ -1589,14 +1589,14 @@
 
 .outcome-sub-meta {
   display: block;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   color: #a0958e;
   margin-bottom: 4px;
 }
 
 .outcome-sub-link {
   display: inline-block;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 750;
   color: #81756e;
 }
@@ -1629,12 +1629,12 @@
 
 .rail-icon {
   color: #475467;
-  font-size: 11px;
+  font-size: var(--type-body);
 }
 
 .side-title {
   color: #101828;
-  font: 800 9.5px var(--workspace-font-label);
+  font: 800 var(--type-small) var(--workspace-font-label);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -1680,7 +1680,7 @@
 
 .ring-label {
   color: #98a2b3;
-  font-size: 8.5px;
+  font-size: var(--type-small);
   margin-top: 3px;
 }
 
@@ -1695,7 +1695,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #667085;
   margin: 5px 0;
 }
@@ -1721,7 +1721,7 @@
   color: #ffffff;
   display: grid;
   place-items: center;
-  font: 800 9.5px var(--workspace-font-label);
+  font: 800 var(--type-small) var(--workspace-font-label);
 }
 
 .ownership-info {
@@ -1729,7 +1729,7 @@
 }
 
 .meta-label {
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #8a7c73;
   text-transform: uppercase;
 }
@@ -1740,7 +1740,7 @@
 
 .ownership-info strong {
   display: block;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   color: #101828;
   overflow-wrap: anywhere;
@@ -1769,13 +1769,13 @@
   background: #f6f1ed;
   border: 1px solid #ded3cc;
   border-radius: 999px;
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #6f655f;
   overflow-wrap: anywhere;
 }
 
 .prereq-status {
-  font: 400 8px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
 }
 
 .prereq-status.resolved {
@@ -1788,7 +1788,7 @@
 
 .prereq-note {
   margin: 6px 0 0;
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #667085;
   line-height: 1.4;
 }
@@ -1821,14 +1821,14 @@
 }
 
 .rail-activity-action {
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #344054;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .rail-activity-time {
-  font: 400 8.5px var(--workspace-font-label);
+  font: 400 var(--type-small) var(--workspace-font-label);
   color: #98a2b3;
   margin-top: 2px;
 }
@@ -2047,8 +2047,8 @@
 
 .submission-record-dialog .projects-dialog-heading h2 {
   color: #342e2a;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--type-body);
+  line-height: 1.45;
   font-weight: 750;
 }
 
@@ -2056,7 +2056,7 @@
   margin-top: 2px;
   color: #5d514b;
   font-size: 14px;
-  line-height: 18px;
+  line-height: 1.45;
   font-weight: 700;
 }
 
@@ -2093,7 +2093,7 @@
 .submission-record-kicker {
   display: block;
   color: #7c7068;
-  font: 700 9px/1.2 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -2110,7 +2110,7 @@
 .submission-record-intro {
   margin: 5px 0 0;
   color: #8a7f78;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 
@@ -2131,7 +2131,7 @@
   border-radius: 999px;
   background: #faf7f4;
   color: #82766f;
-  font-size: 9px;
+  font-size: var(--type-small);
   white-space: nowrap;
 }
 
@@ -2151,7 +2151,7 @@
 .submission-record-field > span {
   display: block;
   color: #8a7f78;
-  font: 700 9px/1.2 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.04em;
 }
 
@@ -2161,7 +2161,7 @@
   display: block;
   margin-top: 5px;
   color: #3d3531;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.45;
   font-weight: 650;
   overflow-wrap: anywhere;
@@ -2187,13 +2187,13 @@
 
 .submission-record-review-history span {
   color: #8a7f78;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 .submission-record-review-history strong {
   margin-top: 3px;
   color: #514741;
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 .submission-record-outcome {
@@ -2207,14 +2207,14 @@
 .submission-record-outcome span {
   display: block;
   color: #8a7f78;
-  font: 700 9px/1.2 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.2 var(--workspace-font-label);
 }
 
 .submission-record-outcome strong {
   display: block;
   margin-top: 5px;
   color: #403733;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -2238,7 +2238,7 @@
 
 .submission-record-status-card > div strong {
   color: #554b45;
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 .submission-record-status-card > div span {
@@ -2246,14 +2246,14 @@
   border: 1px solid #dfcec4;
   border-radius: 5px;
   color: #8c5a45;
-  font: 400 9px/1 var(--workspace-font-label);
+  font: 400 var(--type-small)/1 var(--workspace-font-label);
 }
 
 .submission-record-status-card p {
   margin: 0;
   padding: 12px;
   color: #81766f;
-  font-size: 10px;
+  font-size: var(--type-small);
   line-height: 1.5;
 }
 
@@ -2272,7 +2272,7 @@
   border-radius: 9px;
   background: #d24b21;
   color: #ffffff;
-  font-size: 10px;
+  font-size: var(--type-small);
   box-shadow: 0 5px 14px rgba(210, 75, 33, 0.12);
 }
 
@@ -2305,7 +2305,7 @@
 .outcome-review-dialog .projects-dialog-eyebrow {
   margin-bottom: 2px;
   color: #8a5a45;
-  font-size: 8px;
+  font-size: var(--type-small);
 }
 
 .outcome-review-dialog .projects-dialog-heading h2 {
@@ -2344,7 +2344,7 @@
   border-radius: 999px;
   background: #faf8f6;
   color: #8a7f78;
-  font-size: 8px;
+  font-size: var(--type-small);
 }
 
 .outcome-review-meta strong {
@@ -2369,7 +2369,7 @@
 .outcome-review-step {
   display: block;
   color: #766a63;
-  font: 700 9px/1.25 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.25 var(--workspace-font-label);
   letter-spacing: 0.02em;
 }
 
@@ -2377,7 +2377,7 @@
   display: block;
   margin-top: 5px;
   color: #3f3733;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 
@@ -2402,19 +2402,19 @@
 
 .outcome-review-submission-list article strong {
   color: #544943;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 .outcome-review-submission-list article span {
   color: #8a7f78;
-  font: 400 8px/1 var(--workspace-font-label);
+  font: 400 var(--type-small)/1 var(--workspace-font-label);
 }
 
 .outcome-review-submission-list .outcome-output-content,
 .outcome-review-submission-list a {
   margin-top: 3px;
   color: #3f3733;
-  font-size: 10px;
+  font-size: var(--type-small);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -2439,7 +2439,7 @@
 
 .outcome-review-panel-head > span:last-child {
   color: #8a7f78;
-  font: 400 8px/1.2 var(--workspace-font-label);
+  font: 400 var(--type-small)/1.2 var(--workspace-font-label);
 }
 
 .outcome-review-criteria-list {
@@ -2455,7 +2455,7 @@
   min-height: 30px;
   border-bottom: 1px solid #f0ebe7;
   color: #534943;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 550;
 }
 
@@ -2472,7 +2472,7 @@
 .outcome-review-empty {
   margin: 8px 0 0;
   color: #9a8f88;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 .outcome-review-feedback {
@@ -2490,7 +2490,7 @@
   border-radius: 7px;
   background: #fff;
   color: #3f3733;
-  font: 400 10px/1.45 var(--workspace-font-body);
+  font: 400 var(--type-small)/1.45 var(--workspace-font-body);
   resize: vertical;
   outline: 0;
 }
@@ -2503,7 +2503,7 @@
 .outcome-review-notice {
   margin: 7px 0 0;
   color: #746860;
-  font-size: 9px;
+  font-size: var(--type-small);
 }
 
 .outcome-review-actions {
@@ -2521,7 +2521,7 @@
   min-height: 31px;
   padding: 7px 10px;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 @media (max-width: 760px) {

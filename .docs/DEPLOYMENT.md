@@ -344,3 +344,7 @@ Do not roll back to code requiring every Member.department_id to be non-null onc
 Do not drop membership or audit tables as a rollback shortcut.
 Verify migration history, health, authenticated access, unassigned-member sign-in, Registry, project grouping, Reports, VisiWork chat and push before rollout is accepted.
 Production has not been changed by the implementation task.
+
+## Phase 3 financial rollout
+
+Apply 20261120010000_financials and 20261120011000_financial_notifications, regenerate Prisma Client, and deploy frontend/backend together. Existing venture wallets begin at zero; seed no invented balances or credits. Record opening funds as actual ledger entries. Verify the server-only Supabase service credentials and working private Storage; the financial-receipts bucket is created privately on demand. Preserve receipt objects and all cash/credit/audit records during rollback. The local trial stack needed its missing storage-api service enabled; production was not changed.

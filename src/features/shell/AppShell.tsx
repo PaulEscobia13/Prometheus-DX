@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/auth-context';
 import { notificationUnreadCountQuery } from '../notifications/notification-queries';
 import {
@@ -22,7 +22,7 @@ import { NavIcon } from './Icons';
 import {
   breadcrumbsForPath,
   navigationForRole,
-  utilityNavigationForRole,
+  utilityNavigation,
 } from './navigation';
 import { Avatar, ProfileDrawer } from './ProfileDrawer';
 import { useShellStore } from './shell-store';
@@ -33,6 +33,7 @@ export function AppShell() {
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const mobileOpen = useShellStore((state) => state.mobileNavigationOpen);
   const setMobileOpen = useShellStore((state) => state.setMobileNavigationOpen);
   const setProfileOpen = useShellStore((state) => state.setProfileOpen);
@@ -43,8 +44,6 @@ export function AppShell() {
     enabled: Boolean(accessToken && member),
   });
   const unreadCount = unreadNotifications.data?.count ?? 0;
-  const scopedVentures = useQuery({ ...venturesQuery(member?.id, accessToken), enabled: Boolean(member && accessToken && workspaceRole !== 'ADMINISTRATOR') });
-  const canManageVentures = Array.isArray(scopedVentures.data) && scopedVentures.data.some(v => v.canManage || v.canManageMembers);
 
   useEffect(() => {
     if (!accountMenuOpen) return undefined;
@@ -105,14 +104,17 @@ export function AppShell() {
   if (!member) return null;
 
   const isProjectSection = location.pathname.startsWith('/projects/');
-  const isReportsSection = location.pathname === '/reports';
-  const breadcrumbs = isProjectSection
-    ? []
-    : breadcrumbsForPath(location.pathname);
+  const usesStandardInset = location.pathname === '/reports' || location.pathname === '/ventures' || location.pathname.startsWith('/ventures/');
+  const breadcrumbs =
+    isProjectSection || location.pathname.startsWith('/ventures/')
+      ? []
+      : breadcrumbsForPath(location.pathname);
 
   const prefetchNavigation = (path: string) => {
     if (path === '/projects') {
       void queryClient.prefetchQuery(projectsListQuery(accessToken));
+    } else if (path === '/ventures') {
+      void queryClient.prefetchQuery(venturesQuery(member.id, accessToken));
     } else if (path === '/registry' && workspaceRole === 'ADMINISTRATOR') {
       void Promise.all([
         loadRegistryRoute(),
@@ -182,7 +184,7 @@ export function AppShell() {
         </nav>
         <div className="sidebar-bottom">
           <nav className="sidebar-utilities" aria-label="Workspace utilities">
-            {utilityNavigationForRole(member.workspaceRole, canManageVentures).map((item) => (
+            {utilityNavigation.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
@@ -214,6 +216,23 @@ export function AppShell() {
           <div className="account-area" ref={accountMenuRef}>
             {accountMenuOpen && (
               <div className="account-menu" role="menu" aria-label="Account menu">
+                {workspaceRole === 'ADMINISTRATOR' && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onFocus={() => prefetchNavigation('/registry')}
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      setMobileOpen(false);
+                      void navigate('/registry');
+                    }}
+                  >
+                    <span className="account-menu-icon" aria-hidden="true">
+                      <NavIcon name="registry" />
+                    </span>
+                    <span>Registry</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   role="menuitem"
@@ -311,7 +330,7 @@ export function AppShell() {
         <main className="workspace-content">
           <div className="workspace-content-scroll">
             <div
-              className={`workspace-content-inner${isReportsSection ? ' reports-content-inner' : ''}`}
+              className={`workspace-content-inner${usesStandardInset ? ' workspace-standard-inset' : ''}`}
             >
               <Outlet />
             </div>

@@ -81,3 +81,19 @@ Venture API authorization is unchanged.
 Registry consolidation was checked against the running local preview: old /ventures redirect, one Registry heading, no primary Ventures link, configuration/roles/permissions, workspace members, and a 390px viewport without horizontal overflow.
 Focused Registry access tests cover administrators, scoped managers, unauthorized members, and failed capability lookups.
 No backend permissions or database schema changed for this UI consolidation.
+
+## Feature A implementation (19 November 2026)
+
+Decision VENTURE-D04 supersedes the earlier Registry consolidation. Ventures uses primary navigation and addressable overview sections. The account menu opens the Administrator-only workspace Registry. The directory and overview follow the handoff's layout with existing Prometheus styles.
+
+Decision VENTURE-D05 stores venture-specific equity, contribution, and financial policy notes in additive columns. Existing records start with empty policies. Writes and audit events share the venture management transaction. Financial policy notes are visible only to workspace Administrators. Proposed allocations and contribution rules are recorded as policy text pending approved calculation and enforcement rules.
+
+## Custom operating roles
+
+Decision VENTURE-D06 keeps the built-in role names and lets workspace Administrators append custom names to an active venture from Members & roles.
+Creating a role records an audit event and makes it available in the membership editor.
+PostgreSQL validates membership assignments against the venture's role list, and the migration preserves existing assignments and name-based schedule and GHRR references.
+Rename and delete are available for unused custom roles and record an audit event for each change.
+
+The Members & roles tab places the team roster first and keeps role management and contribution rates in separate sections.
+A failed background refresh shows a retry message alongside the cached roster, while a 403 or 404 clears the cached view from the screen.

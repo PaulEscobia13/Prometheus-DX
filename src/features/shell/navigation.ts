@@ -10,6 +10,7 @@ export interface NavigationItem {
     | 'schedule'
     | 'team'
     | 'reports'
+    | 'wallet'
     | 'notifications'
     | 'registry';
 }
@@ -21,6 +22,8 @@ const navigation: NavigationItem[] = [
   { label: 'Schedule', path: '/schedule', icon: 'schedule' },
   { label: 'Team', path: '/team', icon: 'team' },
   { label: 'Reports & Analytics', path: '/reports', icon: 'reports' },
+  { label: 'Ventures', path: '/ventures', icon: 'registry' },
+  { label: 'Financials', path: '/financials', icon: 'wallet' },
 ];
 
 export function navigationForRole(role: WorkspaceRole): NavigationItem[] {
@@ -28,21 +31,9 @@ export function navigationForRole(role: WorkspaceRole): NavigationItem[] {
   return navigation;
 }
 
-export function utilityNavigationForRole(
-  role: WorkspaceRole,
-  canManageVentures = false,
-): NavigationItem[] {
-  return [
-    ...(role === 'ADMINISTRATOR' || canManageVentures
-      ? [{ label: 'Registry', path: '/registry', icon: 'registry' as const }]
-      : []),
-    {
-      label: 'Notifications',
-      path: '/notifications',
-      icon: 'notifications',
-    },
-  ];
-}
+export const utilityNavigation: NavigationItem[] = [
+  { label: 'Notifications', path: '/notifications', icon: 'notifications' },
+];
 
 export function breadcrumbsForPath(pathname: string): string[] {
   const segments = pathname.split('/').filter(Boolean);

@@ -2,21 +2,20 @@ import { describe, expect, it } from 'vitest';
 import {
   breadcrumbsForPath,
   navigationForRole,
-  utilityNavigationForRole,
+  utilityNavigation,
 } from './navigation';
 
 describe('shell navigation', () => {
-  it('shows Registry only to Administrators', () => {
-    expect(
-      utilityNavigationForRole('ADMINISTRATOR').map((item) => item.label),
-    ).toContain('Registry');
-    expect(
-      utilityNavigationForRole('MEMBER').map((item) => item.label),
-    ).not.toContain('Registry');
+  it('keeps Registry out of the sidebar utilities', () => {
+    expect(utilityNavigation.map((item) => item.label)).toEqual([
+      'Notifications',
+    ]);
   });
 
   it('keeps the signed-in Home dashboard separate from the public landing route', () => {
-    expect(navigationForRole('MEMBER').find((item) => item.label === 'Home')?.path).toBe('/workspace');
+    expect(
+      navigationForRole('MEMBER').find((item) => item.label === 'Home')?.path,
+    ).toBe('/workspace');
   });
 
   it('keeps VisiWork and Reports & Analytics as separate primary destinations', () => {
@@ -30,10 +29,13 @@ describe('shell navigation', () => {
     ).toMatchObject({ path: '/reports' });
   });
 
-  it('keeps venture configuration in Registry and permits explicitly scoped managers', () => {
-    expect(navigationForRole('ADMINISTRATOR').some(item => item.path === '/ventures')).toBe(false);
-    expect(utilityNavigationForRole('MEMBER', true).map(item => item.label)).toContain('Registry');
-    expect(utilityNavigationForRole('MEMBER', false).map(item => item.label)).not.toContain('Registry');
+  it('places Ventures in primary navigation', () => {
+    expect(navigationForRole('ADMINISTRATOR')).toContainEqual(
+      expect.objectContaining({ label: 'Ventures', path: '/ventures' }),
+    );
+    expect(navigationForRole('MEMBER')).toContainEqual(
+      expect.objectContaining({ label: 'Ventures', path: '/ventures' }),
+    );
   });
 
   it('only creates breadcrumbs for deeper routes', () => {

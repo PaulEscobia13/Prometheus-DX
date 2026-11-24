@@ -1,3 +1,4 @@
+import { FinancialsModule } from './financials/financials.module';
 import { VenturesModule } from './ventures/ventures.module';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from './database/database.module';
@@ -15,6 +16,7 @@ import { VisiWorkModule } from './visiwork/visiwork.module';
 @Module({
   imports: [
     DatabaseModule,
+    FinancialsModule,
     VenturesModule,
     HealthModule,
     AuthModule,

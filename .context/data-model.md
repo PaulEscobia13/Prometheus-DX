@@ -2000,9 +2000,40 @@ A database check constraint rejects missing or ambiguous delivery sources.
 The approved venture foundation replaces Departments in application terminology and workflows.
 Existing Department database rows and relationship IDs are preserved using mapped physical names for migration safety.
 Members may have zero or many explicit VentureMembership records, with several operational roles per venture.
+Each venture stores its custom operating role names alongside the built-in options available to every venture.
+Membership assignments use the exact role names so schedule and GHRR references remain stable.
 The optional primary venture is a grouping preference and does not grant permissions.
 Workspace Administrators retain structural Registry administration, while explicitly granted venture managers may manage their assigned venture.
 Operational titles and founder designation do not grant financial, equity, Project Lead, or project editing authority.
 Existing project visibility and workflow permissions remain unchanged.
 Projects and Outcomes retain their existing grouping links, now exposed as ventures; no mandatory venture assignment is introduced.
 Implementation evidence and pending verification live in .docs/phases/post-release-01-ventures.md.
+
+## Venture policy notes
+
+Each Venture stores independent equity, contribution, and financial policy notes. Existing ventures start with empty policies. Saving a policy records its section in VentureAuditEvent within the same transaction. Financial policy text is restricted to workspace Administrators. Financial policy records describe a PHP-based workflow. Contribution-credit calculations, transaction records, and issued shares are outside the policy notes model.
+
+## Venture allocation proposals
+
+Venture equity state stores allocation snapshots, frozen founder voters, votes, and proposal history. Percentage values use integer basis points. Workspace admins submit an initial split or a manual amendment. Every named founder approves the same proposal before the last vote atomically activates it. A rejection, withdrawal, or seven-day expiration preserves the current allocation. A change in eligible voters requires a fresh proposal. An active parent venture can participate as an institutional allocation recipient. These records are internal allocation decisions and do not issue shares or calculate contribution credits.
+
+## Phase 2 — GHRR and verified time
+
+WorkSession remains authoritative for attendance and contains optional venture/project attribution and its reviewer context.
+Legacy sessions retain their existing unassigned records.
+GhrrRate stores append-only effective dates and precise decimal compensation and valuation.
+WorkVerification stores a reference to the completed session and an immutable review version, snapshot, and rate.
+TimeContribution is unique per approved verification and records audited reversal timestamps.
+All review and credit transitions use a database transaction and the venture configuration advisory lock.
+
+GHRR rates are scoped by venture, member, and role name; legacy rates use General. WorkSession stores the selected ghrrRateId. Each shift captures one applicable rate, preserving independent rates for members with several roles and preventing duplicated hours.
+
+## Phase 3 — financial ledger
+
+FinancialTransaction is the authoritative append-only PHP cash ledger per venture. Exact Decimal amounts and signed walletDelta determine balances; a personal expense has zero walletDelta. Transfer IDs group two atomic venture records. Reversal records compensate original cash movements and preserve the original with reversedAt. Active economic references and receipt IDs are unique per venture, with duplicate receipt hashes also checked across accounts under a transaction advisory lock. A source transaction links full reimbursement or loan repayment; settled sources cannot be settled twice, and linked settlements must reverse before their source.
+
+CashClaim records eligibility and captured independent founder reviewers. One assigned, still-active independent founder approves or rejects with immutable decision notes; admins without founder membership cannot approve. CashContribution is an append-only signed ledger unique per originating financial transaction: approved personal spending ×4, minus full reimbursement, with compensating adjustments on reversal. Wallet and credit writes commit together. No deposited money, loan, transfer or company-funded expense automatically creates credits.
+
+FinancialEvidence stores private Supabase Storage paths, SHA-256 receipt hashes and uploader ownership. Authenticated, venture-scoped endpoints accept PDF/PNG/JPEG up to 5 MB and generate 60-second signed downloads. New finance tables enable RLS without browser policies; NestJS enforces access. Legacy Department table mappings and existing time-credit entities are retained.
+
+Recurring schedule blocks can be assigned to an active member venture and optionally a named role. Blank roles count toward General. Weekly minutes per venture and role are annualized at 52 weeks. GHRR uses exact annual minutes in the calculation and stores annual hours and rate on a new version when saved. Legacy schedule blocks stay unassigned and previous rate versions retain their values.

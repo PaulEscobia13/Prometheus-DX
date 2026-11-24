@@ -261,10 +261,21 @@ Projects and Outcomes retain their existing grouping links, now exposed as ventu
 Implementation evidence and pending verification live in .docs/phases/post-release-01-ventures.md.
 
 
-## Registry consolidation (15 November 2026)
+## Feature A navigation and policies (19 November 2026)
 
-Venture settings, memberships, operational roles, and management grants live under Registry, not a separate primary navigation page.
-Registry has Ventures and Workspace members sections; workspace member administration remains Administrator-only.
-An explicitly authorized venture manager can open only the scoped venture configuration section, without requesting the administrative Registry overview or workspace member directory.
-The former /ventures browser route redirects to /registry for existing bookmarks.
-Venture API authorization is unchanged.
+Ventures is a primary navigation destination at `/ventures`. Each venture has a separate overview at `/ventures/:ventureId`.
+Registry is available from the sidebar account menu and remains Administrator-only for workspace identities, invitations, and membership administration.
+Admins manage venture settings, membership, and operating roles. Employees can view ventures where they have active membership.
+Admins edit equity, contribution, and financial policy notes. Financial policy notes are Admin-only.
+
+## Phase 2 access
+
+Admins configure effective-dated GHRR rates.
+Employees can view their own compensation rate history within ventures they belong to.
+Only an assigned active reviewer may review a coworker's verification.
+The contributor can revise personal work with a reason, preserving and superseding the old verification.
+Workspace administration and operational titles do not enable self-approval.
+
+## Financial access (Phase 3)
+
+Workspace admins see financial accounts and post company wallet movements. Active founders see financial records only for their own ventures and may record their own personal-expense claims. Other employees have no financial account access. Operational job titles grant no finance authority. A claim captures the other active founder reviewers at submission; one captured reviewer who is still active may approve or reject, never the claimant. Archived accounts are readable but not writable. Admins reverse mistaken financial records; compensating ledger entries and audit reasons preserve history. Full reimbursements remove the related cash credit recognition; no loan-to-equity or historical-before-admission recognition is assumed.

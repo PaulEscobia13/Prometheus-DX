@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
@@ -58,7 +59,7 @@ if (args.some((arg) => arg === '--project' || arg.startsWith('--project='))) {
   process.exit(2);
 }
 
-const runnerArgs = ['exec', 'playwright', 'test', ...args, '--project=chromium'];
+const runnerArgs = [createRequire(import.meta.url).resolve('@playwright/test/cli'), 'test', ...args, '--project=chromium'];
 
 if (!args.some((arg) => arg === '--reporter' || arg.startsWith('--reporter='))) {
   runnerArgs.push('--reporter=line');
@@ -72,7 +73,7 @@ if (
   runnerArgs.push('--max-failures=1');
 }
 
-const command = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
+const command = process.execPath;
 const result = spawnSync(command, runnerArgs, {
   stdio: 'inherit',
   env: process.env,

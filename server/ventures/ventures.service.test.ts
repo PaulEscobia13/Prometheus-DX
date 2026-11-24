@@ -101,9 +101,9 @@ describe('venture authorization and history', () => {
       ForbiddenException,
     );
   });
-  it('supports explicitly granted metadata management and audits the actor', async () => {
+  it('allows administrators to edit details and audits the actor', async () => {
     const { service, db } = setup(['venture.manage']);
-    await service.save(actor, settings, ventureId);
+    await service.save(admin, settings, ventureId);
     expect(db.ventureAuditEvent.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
@@ -138,15 +138,15 @@ describe('venture authorization and history', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
     expect(db.ventureMembership.upsert).not.toHaveBeenCalled();
   });
-  it('allows multiple roles with unchanged scoped permissions', async () => {
+  it('lets admins assign multiple roles and discards obsolete grants', async () => {
     const { service, db } = setup(['venture.members.manage']);
-    await service.membership(actor, ventureId, {
+    await service.membership(admin, ventureId, {
       ...input,
       permissions: ['venture.members.manage'],
     });
     expect(db.ventureMembership.upsert).toHaveBeenCalledWith(
       expect.objectContaining({
-        update: expect.objectContaining({ roles: ['CEO', 'CTO'] }),
+        update: expect.objectContaining({ roles: ['CEO', 'CTO'], permissions: [] }),
       }),
     );
   });

@@ -56,3 +56,719 @@
 .venture-details {
   min-width: 0;
 }
+
+.venture-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 0 36px;
+  color: #302b28;
+  font-family: var(--workspace-font-body);
+  font-size: var(--type-small);
+  overflow-wrap: anywhere;
+}
+
+.venture-page .registry-panel {
+  min-width: 0;
+  padding: clamp(0.875rem, 1.2vw, 1.125rem);
+  background: #fffcf9;
+  border: 1px solid #e8ded7;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.venture-page .registry-panel > p {
+  margin-block: 0.75rem;
+}
+
+.venture-page .venture-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.venture-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.55rem;
+  min-height: 3rem;
+  border-top: 1px solid #e6ddd7;
+  color: inherit;
+  text-decoration: none;
+}
+
+.venture-row:hover,
+.venture-row:focus-visible {
+  background: #f4ece7;
+}
+
+.venture-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.venture-row small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #6d6059;
+}
+.venture-chevron {
+  color: #a43f27;
+}
+.venture-status {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #f2eae4;
+  color: #51443d;
+  font-size: var(--type-small);
+}
+
+.venture-overview {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+  align-items: start;
+}
+.venture-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.venture-facts div {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e6ddd7;
+}
+.venture-facts dt {
+  color: #6d6059;
+  font-size: var(--type-small);
+}
+.venture-facts dd {
+  margin: 0.25rem 0 0;
+}
+.venture-back {
+  color: #a43f27;
+  justify-self: start;
+}
+.venture-policy-copy {
+  white-space: pre-wrap;
+}
+
+.venture-disclosure summary,
+.venture-equity-history summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.venture-equity-history {
+  margin-top: 1rem;
+}
+
+.venture-equity-history details {
+  padding-block: 0.65rem;
+  border-top: 1px solid #e6ddd7;
+}
+
+.venture-activity-label::first-letter {
+  text-transform: uppercase;
+}
+.venture-dialog {
+  margin: auto;
+}
+.venture-dialog::backdrop {
+  background: rgba(52, 45, 41, 0.45);
+}
+.venture-dialog .venture-form[hidden] {
+  display: none;
+}
+.venture-dialog .venture-form {
+  padding: 0;
+}
+
+.venture-overview-facts {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: 1rem;
+}
+.venture-overview-facts > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.venture-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.venture-table-scroll {
+  overflow-x: auto;
+}
+
+.venture-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.venture-table th,
+.venture-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #e6ddd7;
+}
+
+.venture-table thead th {
+  color: #6d6059;
+  font-size: var(--type-small);
+  white-space: nowrap;
+}
+
+.venture-table a {
+  color: #a43f27;
+}
+
+.venture-role-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.venture-role-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #e6ddd7;
+}
+
+.venture-role-list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.venture-role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.venture-role-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: #a43f27;
+}
+
+.venture-section-form {
+  padding: 0;
+  max-width: none;
+}
+
+.venture-equity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+@media (max-width: 980px) {
+  .venture-page {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .venture-page {
+    padding: 20px 14px 32px;
+  }
+}
+
+.venture-form .venture-pool-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.venture-pool-fields legend {
+  font-weight: 700;
+}
+
+.venture-allocation-chart {
+  --venture-allocated-fixed: #a43f27;
+  --venture-allocated-dynamic: #366b76;
+  margin-block: 0.75rem 1rem;
+}
+
+.venture-allocation-track {
+  display: flex;
+  min-height: 1.75rem;
+  border-radius: 0.5rem;
+  background: #e6ddd7;
+  overflow: hidden;
+}
+
+.venture-allocation-segment {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.venture-allocation-track button {
+  cursor: pointer;
+}
+
+.venture-allocation-track button:focus-visible {
+  outline: 2px solid #342d29;
+  outline-offset: -3px;
+}
+
+.venture-allocation-segment.pool-fixed,
+.venture-allocation-swatch.pool-fixed {
+  background: var(--venture-allocated-fixed);
+}
+.venture-allocation-segment.pool-dynamic,
+.venture-allocation-swatch.pool-dynamic {
+  background: var(--venture-allocated-dynamic);
+}
+.venture-allocation-segment.remaining,
+.venture-allocation-swatch.remaining {
+  background: #e6ddd7;
+}
+
+.venture-allocation-scale,
+.venture-allocation-legend {
+  display: flex;
+  gap: 0.4rem 0.9rem;
+  font-size: var(--type-small);
+}
+
+.venture-allocation-scale {
+  justify-content: space-between;
+  margin-top: 0.2rem;
+}
+
+.venture-allocation-legend {
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.venture-allocation-swatch {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+}
+
+.venture-allocation-segment + .venture-allocation-segment {
+  box-shadow: inset 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.venture-allocation-person {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+}
+
+.venture-allocation-owner {
+  display: grid;
+  place-items: center;
+  color: white;
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 700;
+  overflow: hidden;
+}
+.venture-allocation-owner > span {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.venture-allocation-owner {
+  border-inline: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.venture-editor-modal {
+  width: min(880px, calc(100vw - 32px));
+}
+.venture-editor-modal > .registry-dialog-header {
+  margin-bottom: 1rem;
+}
+.venture-editor-modal .venture-overview {
+  gap: 1rem;
+}
+.venture-editor-modal .venture-form {
+  max-width: none;
+}
+.venture-editor-modal .registry-panel {
+  padding: 1rem;
+}
+@media (max-width: 720px) {
+  .venture-editor-modal .venture-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Use the Add Project modal's compact typography and form geometry. */
+.venture-project-dialog .venture-overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+.venture-project-dialog .registry-panel {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.venture-project-dialog .venture-form {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.venture-project-dialog input[type='checkbox'] {
+  width: auto;
+}
+.venture-project-dialog .venture-rate-fields {
+  gap: 10px;
+}
+.venture-project-dialog p,
+.venture-project-dialog output,
+.venture-project-dialog dd,
+.venture-project-dialog td {
+  font-size: var(--type-body);
+}
+.venture-project-dialog h2 {
+  font-size: var(--type-body);
+}
+
+.venture-page .workspace-page-header {
+  min-height: 0;
+  margin-bottom: 0.4rem;
+}
+
+.venture-page .venture-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  border-bottom: 1px solid #d9cdc5;
+}
+
+.venture-page .venture-tabs a {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.2rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--type-small);
+}
+
+.venture-page .venture-tabs a[aria-current='page'] {
+  border-bottom-color: #a43f27;
+  background: transparent;
+  color: #85331e;
+}
+
+.venture-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.venture-section-heading h2 {
+  margin: 0;
+}
+
+.venture-built-in-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.venture-built-in-roles li,
+.venture-member-status {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #f2eae4;
+  color: #51443d;
+  font-size: var(--type-small);
+}
+
+.venture-member-status {
+  display: inline-block;
+  text-transform: capitalize;
+}
+
+.venture-status[data-active='true'],
+.venture-member-status[data-active='true'] {
+  background: #e5eee5;
+  color: #315842;
+}
+
+.venture-member-founder {
+  display: block;
+  margin-top: 0.1rem;
+  color: #653f2c;
+  font-weight: 500;
+}
+
+.venture-roster-table td,
+.venture-roster-table th {
+  padding: 0.65rem 0.55rem;
+}
+
+.venture-roster-table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.venture-roster-table thead tr:last-child > * {
+  border-bottom: 1px solid #e6ddd7;
+}
+
+.venture-roster-table th[scope='row'],
+.venture-member-roles {
+  overflow-wrap: anywhere;
+}
+
+.venture-member-joined {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.venture-query-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin-block: 0.5rem;
+}
+
+.venture-query-notice p {
+  margin: 0;
+}
+
+.venture-rate-formula {
+  color: #554741;
+  font-size: var(--type-small);
+}
+
+.venture-rate-formula summary {
+  cursor: pointer;
+}
+
+.venture-rate-formula p {
+  margin: 0.4rem 0 0;
+}
+
+.venture-rate-list {
+  margin-top: 0.65rem;
+}
+
+.venture-rate-member,
+.venture-rate-history article {
+  border-top: 1px solid #e6ddd7;
+  padding-block: 0.75rem;
+}
+
+.venture-rate-member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.venture-rate-member h3,
+.venture-rate-history article h3,
+.venture-rate-history article p {
+  margin: 0;
+}
+
+.venture-rate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.venture-rate-actions button {
+  overflow-wrap: anywhere;
+}
+
+.venture-project-dialog.vw-add-project-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  border-radius: 14px;
+}
+
+.venture-project-dialog.venture-wide-dialog {
+  width: min(44rem, calc(100% - 2rem));
+}
+
+.venture-project-dialog .venture-form {
+  gap: 1rem;
+}
+
+.venture-project-dialog .venture-form label,
+.venture-project-dialog .venture-form legend,
+.venture-project-dialog .venture-form select {
+  color: #51443d;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.venture-project-dialog .venture-form select,
+.venture-project-dialog .venture-form input[name='name'] {
+  min-height: 2.75rem;
+}
+
+.venture-project-dialog .venture-membership-fields,
+.venture-project-dialog .venture-role-picker {
+  margin: 0;
+  padding: 0;
+}
+
+.venture-project-dialog .venture-membership-fields {
+  gap: 1rem;
+}
+
+.venture-role-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.4rem;
+}
+
+.venture-project-dialog .venture-role-options label {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #ddd0c7;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.venture-project-dialog .venture-role-options label:has(input:checked) {
+  border-color: #a43f27;
+  background: #fcf0e9;
+}
+
+.venture-project-dialog input[type='checkbox'] {
+  flex: 0 0 auto;
+  accent-color: #a43f27;
+}
+
+.venture-membership-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 1rem;
+}
+
+.venture-membership-options label:first-child {
+  flex: 1 1 10rem;
+}
+
+.venture-founder-option {
+  min-height: 2.75rem;
+}
+
+.venture-project-dialog .registry-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.venture-project-dialog p[role='alert'] {
+  margin: 0;
+  color: #8f3418;
+}
+
+@media (max-width: 1100px) {
+  .venture-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .venture-roster-table,
+  .venture-roster-table tbody {
+    display: block;
+  }
+
+  .venture-roster-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .venture-roster-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name status' 'roles joined' 'edit edit';
+    align-items: start;
+    gap: 0.3rem 0.65rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid #e6ddd7;
+  }
+
+  .venture-roster-table tbody tr > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .venture-roster-table th[scope='row'] {
+    grid-area: name;
+  }
+  .venture-member-state {
+    grid-area: status;
+    justify-self: end;
+  }
+  .venture-member-roles {
+    grid-area: roles;
+  }
+  .venture-member-joined {
+    grid-area: joined;
+    justify-self: end;
+  }
+  .venture-member-edit {
+    grid-area: edit;
+  }
+
+  .venture-member-edit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+}
+
+
+/* Split venture panels fill their row so the two columns stay visually aligned. */
+.venture-overview {
+  align-items: stretch;
+}
+
+.venture-member-credits {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.venture-mobile-credit-label {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .venture-mobile-credit-label {
+    display: inline;
+    color: #6d6059;
+    font-size: var(--type-small);
+  }
+}

@@ -120,5 +120,28 @@ Apply the new migration and configure the push worker scheduler as documented in
 The active expansion replaces Department product workflows with Ventures on branch feat/venture-foundation, based on unmerged maintenance PR #69.
 Physical Department table and column names remain mapped for data compatibility; new APIs and application models use Venture terminology.
 Optional primary venture grouping is separate from many-to-many membership, multiple operational roles, and scoped venture permissions.
-No cash, equity, contribution verification, or governance engine is included.
+The original foundation slice did not include cash or verification; current post-release additions are recorded below.
 See .docs/phases/post-release-01-ventures.md for decisions and verification status.
+
+## Post-release Phase 2 — current local implementation
+
+Contribution rules now contains GHRR rate configuration and history.
+Time In checks pending reviews, allows deferral, then requires a venture and optionally a linked project.
+Time Out automatically creates the founder's verification request.
+Independent captured cofounders review work and approved duration produces one recorded time-credit entry.
+Extended timers can be explicitly continued without truncation.
+Audited corrections supersede prior review versions and reverse prior credits.
+The review inbox includes both assigned work and personal verification history.
+Local Parkey rates are Paul 1200 and Philip 1080 credits/hour from 19 November 2026.
+Prometheus rates remain unconfigured pending the user's compensation assumptions.
+Phase 3 Financials is now implemented below; ownership calculations using approved time and cash credits are next.
+See .docs/phases/post-release-02-verified-work.md for decisions and evidence.
+
+
+## Post-release Phase 3 — financials verified locally
+
+Financials now provides venture-specific PHP wallets, company transactions, private receipt attachments, founder personal-expense claims, independent founder approval and 4× cash credits. Wallet and contribution ledgers are separate. Full reimbursement and reversal create audited compensating cash/credit records; transfers are atomic. Admins post company movements, while active venture founders read their own account and submit personal spending. Operational titles grant no finance authority.
+
+Migrations 20261120010000_financials and 20261120011000_financial_notifications are applied locally. Storage-api is now running for the isolated prometheus-supabase-local stack. Existing local balances start at zero. Tests provisioned and cleaned their own financial records. See post-release-03-financials.md for policies, verification and limitations.
+
+Next: Phase 4 dynamic ownership and venture dashboard. Do not add fictitious starting credits or modify the approved fixed/dynamic reference split. Production has not been deployed.

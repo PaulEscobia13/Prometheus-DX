@@ -169,11 +169,7 @@ function defaultFormValues(
   return schedule
     ? {
         targetWeeklyMinutes: schedule.targetWeeklyMinutes,
-        blocks: schedule.blocks.map(({ weekday, startTime, endTime }) => ({
-          weekday,
-          startTime,
-          endTime,
-        })),
+        blocks: schedule.blocks.map(({ weekday, startTime, endTime, ventureId, roleName }) => ({weekday,startTime,endTime,ventureId,roleName})),
       }
     : { targetWeeklyMinutes: 1_200, blocks: [] };
 }
@@ -487,6 +483,7 @@ export function SchedulePage() {
     onSuccess: async (saved) => {
       queryClient.setQueryData(scheduleKeys.mine, { schedule: saved });
       await queryClient.invalidateQueries({ queryKey: scheduleKeys.team });
+      void queryClient.invalidateQueries({queryKey:['ghrr']});
       setConfiguring(false);
       setSelectedBlockIndex(null);
       setEditorMessage('');
@@ -1088,6 +1085,22 @@ export function SchedulePage() {
                         formatMinutes(clockTimeToMinutes(selectedBlock.endTime) - clockTimeToMinutes(selectedBlock.startTime))
                       : 'Select one of your schedule blocks.'}
                   </strong>
+                  {selectedBlock && selectedBlockIndex !== null && (
+                    <div className="schedule-block-assignment">
+                      <label>Venture for this block
+                        <select value={selectedBlock.ventureId ?? ''} onChange={event => { form.setValue(`blocks.${selectedBlockIndex}.ventureId`, event.target.value || null, {shouldDirty:true}); form.setValue(`blocks.${selectedBlockIndex}.roleName`, null, {shouldDirty:true}); }}>
+                          <option value="">Unassigned</option>
+                          {ownMember?.ventures?.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}
+                        </select>
+                      </label>
+                      {selectedBlock.ventureId && <label>Work role (optional)
+                        <select value={selectedBlock.roleName ?? ''} onChange={event => form.setValue(`blocks.${selectedBlockIndex}.roleName`,event.target.value || null,{shouldDirty:true})}>
+                          <option value="">Unassigned role</option>
+                          {ownMember?.ventures?.find(v=>v.id===selectedBlock.ventureId)?.roles?.map(role=><option key={role} value={role}>{role}</option>)}
+                        </select>
+                      </label>}
+                    </div>
+                  )}
                   <p>{selectedBlock ? 'Adjust the selected block or drag it in the calendar.' : 'Choose your own block below to adjust its time.'}</p>
                 </div>
                 <div className="schedule-selected-actions" aria-label="Adjust selected schedule block">

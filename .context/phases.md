@@ -605,3 +605,15 @@ Create Project
 ```
 
 This prevents later modules from silently breaking the Prometheus Core workflow.
+
+## Post-release Phase 2 implementation
+
+Phase 1 of Handoff V2 is skipped at the user's request.
+The existing Feature A venture and Department compatibility mapping remains the foundation.
+Phase 2 adds effective-dated GHRR, attributed WorkSessions, independent verification, and approved time credits.
+Financial cash credits, calculated dynamic ownership, monthly snapshots, and freezes remain subsequent phases.
+
+
+## Post-release Phase 3 implementation
+
+Financials maintains exact per-venture cash balances, audited cash transactions and private evidence, independently verified 4× personal cash credits, and compensating reimbursements/reversals. Phase 4 consumes approved time and cash credits for ownership calculations. Full settlements are supported; partial settlements, loan conversion and unavailable-reviewer exceptions remain unconfigured.

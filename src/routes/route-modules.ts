@@ -28,9 +28,9 @@ async function loadRoute<T>(loader: () => Promise<T>): Promise<T> {
 }
 
 export function loadProjectOverviewRoute() {
-  return loadRoute(() => import('../features/projects/ProjectOverviewPage')).then(
-    (module) => ({ Component: module.ProjectOverviewPage }),
-  );
+  return loadRoute(
+    () => import('../features/projects/ProjectOverviewPage'),
+  ).then((module) => ({ Component: module.ProjectOverviewPage }));
 }
 
 export function loadRegistryRoute() {
@@ -40,9 +40,9 @@ export function loadRegistryRoute() {
 }
 
 export function loadReportsAnalyticsRoute() {
-  return loadRoute(() => import('../features/reports/ReportsAnalyticsPage')).then(
-    (module) => ({ Component: module.ReportsAnalyticsPage }),
-  );
+  return loadRoute(
+    () => import('../features/reports/ReportsAnalyticsPage'),
+  ).then((module) => ({ Component: module.ReportsAnalyticsPage }));
 }
 
 export function loadScheduleRoute() {
@@ -52,9 +52,11 @@ export function loadScheduleRoute() {
 }
 
 export function loadTeamRoute() {
-  return loadRoute(() => import('../features/team/TeamPage')).then((module) => ({
-    Component: module.TeamPage,
-  }));
+  return loadRoute(() => import('../features/team/TeamPage')).then(
+    (module) => ({
+      Component: module.TeamPage,
+    }),
+  );
 }
 
 export function loadVisiWorkRoute() {
@@ -64,7 +66,19 @@ export function loadVisiWorkRoute() {
 }
 
 export function loadNotificationsRoute() {
-  return loadRoute(() => import('../features/notifications/NotificationsPage')).then(
-    (module) => ({ Component: module.NotificationsPage }),
+  return loadRoute(
+    () => import('../features/notifications/NotificationsPage'),
+  ).then((module) => ({ Component: module.NotificationsPage }));
+}
+
+export function loadVenturesRoute() {
+  return loadRoute(() => import('../features/ventures/VenturesPage')).then(
+    (module) => ({ Component: module.VenturesPage }),
+  );
+}
+
+export function loadFinancialsRoute() {
+  return loadRoute(() => import('../features/financials/FinancialsPage')).then(
+    (module) => ({ Component: module.FinancialsPage }),
   );
 }

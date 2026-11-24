@@ -1,3 +1,4 @@
+import { LocalTrialAccountSwitcher } from './LocalTrialAccountSwitcher';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -262,6 +263,7 @@ export function ProfileDrawer({ member }: { member: CurrentMember }) {
           }}
         >
           <div className="profile-settings-scroll">
+            {import.meta.env.DEV && <LocalTrialAccountSwitcher email={member.email} />}
             <section className="profile-photo-row">
               <Avatar member={previewMember} large />
               <div className="profile-photo-copy">

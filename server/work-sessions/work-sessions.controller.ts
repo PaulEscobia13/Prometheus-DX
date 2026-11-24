@@ -1,3 +1,4 @@
+import { TimeInInput } from '../../shared/contracts/work-contribution';
 import {
   BadRequestException,
   Body,
@@ -38,8 +39,16 @@ export class WorkSessionsController {
   }
 
   @Post('time-in')
-  timeIn(@CurrentMember() member: Member) {
-    return this.workSessionsService.timeIn(member);
+  timeIn(@CurrentMember() member: Member, @Body() body: unknown) {
+    const input = TimeInInput.safeParse(body);
+    if (!input.success)
+      throw new BadRequestException('Select a venture before Time In.');
+    return this.workSessionsService.timeIn(member, input.data);
+  }
+
+  @Post('continue')
+  continueSession(@CurrentMember() member: Member) {
+    return this.workSessionsService.continueSession(member);
   }
 
   @Post('activity')
@@ -50,15 +59,21 @@ export class WorkSessionsController {
   @Post('idle-reminders/claim')
   claimIdleReminder(@CurrentMember() member: Member, @Body() body: unknown) {
     const parsed = z.object({ sessionId: z.string().uuid() }).safeParse(body);
-    if (!parsed.success) throw new BadRequestException('A valid session is required.');
-    return this.idleReminderService.claimBrowserReminder(member.id, parsed.data.sessionId);
+    if (!parsed.success)
+      throw new BadRequestException('A valid session is required.');
+    return this.idleReminderService.claimBrowserReminder(
+      member.id,
+      parsed.data.sessionId,
+    );
   }
 
   @Post('time-out')
   timeOut(@CurrentMember() member: Member, @Body() body: unknown) {
     const parsed = TimeOutWorkSessionRequestSchema.safeParse(body);
     if (!parsed.success) {
-      throw new BadRequestException(parsed.error.issues[0]?.message ?? 'A work summary is required.');
+      throw new BadRequestException(
+        parsed.error.issues[0]?.message ?? 'A work summary is required.',
+      );
     }
     return this.workSessionsService.timeOut(member, parsed.data);
   }
@@ -84,7 +99,11 @@ export class WorkSessionsController {
     if (!parsed.success) {
       throw new BadRequestException(parsed.error.issues[0]?.message);
     }
-    return this.workSessionsService.getMemberHistory(member, memberId, parsed.data.week);
+    return this.workSessionsService.getMemberHistory(
+      member,
+      memberId,
+      parsed.data.week,
+    );
   }
 
   @Post(':workSessionId/corrections')

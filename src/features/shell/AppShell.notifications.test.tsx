@@ -152,7 +152,9 @@ describe('AppShell notification utility badge', () => {
         name: 'Prometheus Virtual Office, go to Home',
       }),
     );
-    expect(screen.getByRole('heading', { name: 'Home placeholder' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Home placeholder' }),
+    ).toBeVisible();
   });
 
   it('hides the badge at zero and preserves Member utility visibility', async () => {
@@ -187,7 +189,11 @@ describe('AppShell notification utility badge', () => {
       name: 'Notifications, 2 unread',
     });
     expect(within(link).getByText('2')).toHaveClass('sidebar-unread-badge');
-    expect(screen.getByRole('link', { name: 'Registry' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Open account menu' }));
+    expect(
+      screen.getByRole('menuitem', { name: 'Registry' }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Open account menu' }));
 
     await user.click(screen.getByRole('button', { name: 'Open navigation' }));
     expect(

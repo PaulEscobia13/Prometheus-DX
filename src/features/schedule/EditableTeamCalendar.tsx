@@ -128,6 +128,7 @@ export function EditableTeamCalendar({
     let candidate: ScheduleBlockInput;
     if (gesture.mode === 'resize-start') {
       candidate = {
+        ...gesture.originalBlocks[index],
         weekday: gesture.initialDay,
         startTime: editorClock(
           Math.max(
@@ -139,6 +140,7 @@ export function EditableTeamCalendar({
       };
     } else if (gesture.mode === 'resize') {
       candidate = {
+        ...gesture.originalBlocks[index],
         weekday: gesture.initialDay,
         startTime: editorClock(gesture.initialStart),
         endTime: editorClock(
@@ -165,6 +167,7 @@ export function EditableTeamCalendar({
         Math.min(EDITOR_END_MINUTES - duration, gesture.initialStart + hourDelta),
       );
       candidate = {
+        ...gesture.originalBlocks[index],
         weekday: WEEKDAYS[dayIndex],
         startTime: editorClock(proposedStart),
         endTime: editorClock(proposedStart + duration),

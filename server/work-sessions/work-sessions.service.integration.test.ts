@@ -1,3 +1,4 @@
+import { WorkContributionsService } from './work-contributions.service';
 import 'dotenv/config';
 import { ForbiddenException } from '@nestjs/common';
 import { WorkspaceRole, type Member } from '@prisma/client';
@@ -8,7 +9,7 @@ import { WorkSessionsService } from './work-sessions.service';
 
 const runDatabaseIntegration = process.env.RUN_DATABASE_INTEGRATION === '1';
 const prisma = new PrismaService();
-const service = new WorkSessionsService(prisma);
+const service = new WorkSessionsService(prisma, new WorkContributionsService(prisma));
 const runId = `work-session-integration-${randomUUID()}`;
 
 let ventureId: string;
@@ -67,6 +68,7 @@ describe.runIf(runDatabaseIntegration)(
         where: { memberId: { in: memberIds } },
       });
       await prisma.project.deleteMany({ where: { name: runId } });
+      await prisma.ventureMembership.deleteMany({ where: { ventureId } });
       await prisma.member.deleteMany({ where: { id: { in: memberIds } } });
       if (ventureId) {
         await prisma.venture.deleteMany({ where: { id: ventureId } });
@@ -76,8 +78,8 @@ describe.runIf(runDatabaseIntegration)(
 
     it('allows only one of two simultaneous Time In requests', async () => {
       const results = await Promise.allSettled([
-        service.timeIn(owner),
-        service.timeIn(owner),
+        service.timeIn(owner, { ventureId, projectId: null, acknowledgeReviews: true }),
+        service.timeIn(owner, { ventureId, projectId: null, acknowledgeReviews: true }),
       ]);
 
       expect(

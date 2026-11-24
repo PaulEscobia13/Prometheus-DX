@@ -18,6 +18,9 @@ export const WorkSessionSchema = z.object({
   timeOut: z.string().datetime().nullable(),
   status: WorkSessionStatusSchema,
   summary: z.string().nullable().optional(),
+  verificationStatus: z.string().nullable().optional(),
+  ventureId: z.string().uuid().nullable().optional(),
+  projectId: z.string().uuid().nullable().optional(),
   durationSeconds: z.number().int().nonnegative(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
@@ -48,7 +51,7 @@ export type WorkSessionHistoryResponse = z.infer<
 >;
 
 export const TimeOutWorkSessionRequestSchema = z.object({
-  summary: z.string().trim().min(3).max(2_000),
+  summary: z.string().trim().min(10).max(2_000),
 });
 
 export type TimeOutWorkSessionRequest = z.infer<typeof TimeOutWorkSessionRequestSchema>;
@@ -58,6 +61,7 @@ export const CorrectWorkSessionRequestSchema = z
     newTimeIn: z.string().datetime(),
     newTimeOut: z.string().datetime(),
     reason: z.string().trim().min(3).max(1_000),
+    summary: z.string().trim().min(10).max(2000).optional(),
   })
   .superRefine((value, context) => {
     if (Date.parse(value.newTimeOut) < Date.parse(value.newTimeIn)) {

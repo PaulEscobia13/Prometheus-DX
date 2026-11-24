@@ -14,6 +14,8 @@ export const NotificationTypeSchema = z.enum([
   'DEPENDENCY_UNLOCKED',
   'VISIWORK_MENTION',
   'PROJECT_CHAT_MENTION',
+  'WORK_VERIFICATION',
+  'FINANCIAL_REVIEW',
 ]);
 
 export const NotificationListQuerySchema = z
@@ -44,6 +46,10 @@ export const NotificationSchema = z.object({
   project: NotificationProjectSchema.nullable(),
   outcome: NotificationOutcomeSchema.nullable(),
   newAccessLevel: ProjectAccessLevelSchema.nullable(),
+  workVerificationMessage: z.string().optional(),
+  financialReview: z
+    .object({ ventureId: z.string().uuid(), message: z.string() })
+    .optional(),
   projectChatMention: z
     .object({
       messageId: z.string().uuid(),

@@ -560,7 +560,28 @@ test('Phase 6 loading, error, long-content, and correction visual states', async
       body: JSON.stringify({ message: 'Acceptance mutation error' }),
     });
   });
+  await page.route('**/api/work-sessions/start-options', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ventures: [
+          { id: '20000000-0000-4000-8000-000000000003', name: 'Trial venture' },
+        ],
+        projects: [],
+        rates: [],
+      }),
+    });
+  });
   await activeAttendance.getByRole('button', { name: /Time In/ }).click();
+  const deferReviews = page.getByRole('button', {
+    name: 'Continue to venture selection / defer remaining reviews',
+  });
+  await expect(page.getByLabel('Work venture').or(deferReviews)).toBeVisible();
+  if (await deferReviews.isVisible()) await deferReviews.click();
+  await page
+    .getByRole('button', { name: 'Trial venture Time in →', exact: true })
+    .click();
   await expect(activeAttendance.getByRole('alert')).toContainText(
     'Request failed with status 409',
   );

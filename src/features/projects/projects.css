@@ -51,7 +51,7 @@
   background: #ffffff;
   color: #3f3834;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   outline: 0;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.02);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -59,7 +59,7 @@
 
 .vw-project-search-wrap input::placeholder {
   color: #757575;
-  font-size: 11px;
+  font-size: var(--type-body);
 }
 
 .vw-project-search-wrap input:focus {
@@ -91,7 +91,7 @@
   border-radius: 999px;
   color: #857a73;
   font-family: var(--workspace-font-body);
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 650;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -116,7 +116,7 @@
   background: #cb4d22;
   color: #ffffff;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(58, 41, 33, 0.04);
@@ -165,7 +165,7 @@
 
 .vw-group-chevron {
   display: inline-block;
-  font-size: 9px;
+  font-size: var(--type-small);
   color: #312d2a;
   margin-right: 10px;
   line-height: 1;
@@ -219,7 +219,7 @@
   background: #3a94a0;
   border: 1px solid #3a94a0;
   color: #ffffff;
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 900;
   line-height: 1;
 }
@@ -227,7 +227,7 @@
 .vw-group-check {
   display: block;
   font-family: var(--workspace-font-body);
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 800;
   color: #ffffff;
   line-height: 1;
@@ -243,7 +243,7 @@
 .vw-group-star {
   display: block;
   font-family: var(--workspace-font-body);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 900;
   line-height: 1;
   color: #cb4d22;
@@ -259,16 +259,16 @@
 .vw-group-dot {
   display: block;
   font-family: var(--workspace-font-body);
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 900;
-  line-height: 8px;
+  line-height: 1.45;
   color: #667085;
 }
 
 .vw-project-group-name {
   color: #403b38;
   font-family: var(--workspace-font-body);
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 700;
   line-height: 1;
   margin-right: 6px;
@@ -277,7 +277,7 @@
 .vw-project-group-count {
   color: #69635f;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 500;
   line-height: 1;
 }
@@ -315,7 +315,7 @@
   background: #faf7f4;
   color: #9b8f88;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   text-align: center;
   padding: 14px;
 }
@@ -364,7 +364,7 @@
 .vw-overview-project-kicker {
   color: #a0958e;
   font-family: var(--workspace-font-label);
-  font-size: 7.5px;
+  font-size: var(--type-small);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -375,7 +375,7 @@
   margin: 4px 0 0;
   color: #24201d;
   font-family: var(--workspace-font-body);
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 850;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -395,7 +395,7 @@
   background: #fff4ef;
   color: #cb4d22;
   font-family: var(--workspace-font-label);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1;
@@ -408,7 +408,7 @@
   background: #faf7f4;
   color: #766a63;
   font-family: var(--workspace-font-label);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   line-height: 1;
@@ -419,7 +419,7 @@
   margin: 7px 0 0;
   color: #8d817a;
   font-family: var(--workspace-font-body);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   line-height: 1.5;
   min-height: 28px;
   display: -webkit-box;
@@ -447,7 +447,7 @@
 .vw-overview-progress-head span {
   color: #8f837c;
   font-family: var(--workspace-font-label);
-  font-size: 7.2px;
+  font-size: var(--type-small);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -456,7 +456,7 @@
 .vw-overview-progress-head strong {
   color: #a24829;
   font-family: var(--workspace-font-label);
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 850;
 }
 
@@ -494,7 +494,7 @@
 .vw-overview-meta-label {
   color: #a0958e;
   font-family: var(--workspace-font-label);
-  font-size: 6.8px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -504,7 +504,7 @@
   margin-top: 3px;
   color: #514741;
   font-family: var(--workspace-font-body);
-  font-size: 8.8px;
+  font-size: var(--type-small);
   font-weight: 750;
   line-height: 1.35;
   white-space: nowrap;
@@ -526,7 +526,7 @@
   background: #faf7f4;
   color: #6e625b;
   font-family: var(--workspace-font-label);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -547,7 +547,7 @@
   background: #eef5f0;
   color: #4b7458;
   font-family: var(--workspace-font-label);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 700;
 }
 
@@ -561,7 +561,7 @@
 .vw-overview-no-workers {
   color: #a0968f;
   font-family: var(--workspace-font-label);
-  font-size: 7.5px;
+  font-size: var(--type-small);
   line-height: 1.4;
 }
 
@@ -572,7 +572,7 @@
   margin-top: 9px;
   color: #8f837c;
   font-family: var(--workspace-font-body);
-  font-size: 7.8px;
+  font-size: var(--type-small);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -595,7 +595,7 @@
 .vw-overview-project-foot span {
   color: #9c918a;
   font-family: var(--workspace-font-body);
-  font-size: 7.5px;
+  font-size: var(--type-small);
 }
 
 .vw-overview-open {
@@ -604,7 +604,7 @@
   padding: 2px 0;
   color: #cb4d22;
   font-family: var(--workspace-font-body);
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 750;
   cursor: pointer;
   text-decoration: none;
@@ -675,7 +675,7 @@
   .vw-project-scope-button {
     flex: 1 1 auto;
     padding: 6px 8px;
-    font-size: 9.5px;
+    font-size: var(--type-small);
     text-align: center;
   }
   .vw-add-project-button {
@@ -713,7 +713,7 @@
   display: block;
   color: #3d3733;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 
@@ -722,7 +722,7 @@
   margin-top: 3px;
   color: #968b84;
   font-family: var(--workspace-font-body);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 400;
 }
 
@@ -734,7 +734,7 @@
   background: #f7f4f2;
   color: #766b64;
   font-family: var(--workspace-font-label);
-  font-size: 7.5px;
+  font-size: var(--type-small);
   font-weight: 750;
   line-height: 1;
 }
@@ -766,7 +766,7 @@
 .vw-archive-project-title {
   color: #3e3733;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 800;
 }
 
@@ -774,7 +774,7 @@
   margin-top: 4px;
   color: #93877f;
   font-family: var(--workspace-font-body);
-  font-size: 8.5px;
+  font-size: var(--type-small);
   line-height: 1.45;
   max-width: 620px;
 }
@@ -787,7 +787,7 @@
 .vw-archive-meta-label {
   color: #a0958e;
   font-family: var(--workspace-font-label);
-  font-size: 7px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -797,7 +797,7 @@
   margin-top: 3px;
   color: #554b45;
   font-family: var(--workspace-font-body);
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 700;
 }
 
@@ -815,7 +815,7 @@
   background: #faf8f6;
   color: #736861;
   font-family: var(--workspace-font-body);
-  font-size: 7.5px;
+  font-size: var(--type-small);
 }
 
 .vw-archive-open {
@@ -824,7 +824,7 @@
   background: transparent;
   color: #cf4b22;
   font-family: var(--workspace-font-body);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 800;
   padding: 7px 0;
   cursor: pointer;
@@ -842,7 +842,7 @@
   text-align: center;
   color: #9b8f88;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 @media (max-width: 850px) {
@@ -867,7 +867,7 @@
   margin: 0;
   color: #f4511e;
   font:
-    800 10px/1 var(--workspace-font-label);
+    800 var(--type-small)/1 var(--workspace-font-label);
   letter-spacing: 0.1em;
 }
 .projects-dialog h2 {
@@ -984,7 +984,7 @@
   background: rgba(255, 255, 255, 0.82);
   color: #5f554f;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 700;
   padding: 7px 10px;
   cursor: pointer;
@@ -1016,7 +1016,7 @@
 .pw-project-kicker {
   color: #f4511e;
   font-family: var(--workspace-font-label);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1038,7 +1038,7 @@
   margin: 5px 0 0;
   color: #837872;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -1060,7 +1060,7 @@
   pointer-events: auto;
 }
 
-/* Back navigation link — lightweight, no button appearance */
+/* Back navigation link â€” lightweight, no button appearance */
 .pw-project-back-nav {
   position: absolute;
   top: 0;
@@ -1075,7 +1075,7 @@
   flex-shrink: 0;
   color: #7b7068;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 500;
   text-decoration: none;
   padding: 5px 0;
@@ -1103,7 +1103,7 @@
   border: 1px solid rgba(228, 223, 218, 0.85);
   box-shadow: 0 2px 8px rgba(47, 35, 29, 0.04);
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   /* Responsive: pill never gets so wide it crowds out the back link */
   max-width: min(640px, 55vw);
   flex-shrink: 1;
@@ -1149,7 +1149,7 @@
   text-overflow: ellipsis;
   min-width: 0;
   flex-shrink: 1;
-  /* Removed the hard 280px max-width — the pill's own max-width and
+  /* Removed the hard 280px max-width â€” the pill's own max-width and
      overflow:hidden provides graceful constraint at any viewport width. */
 }
 
@@ -1172,7 +1172,7 @@
   display: block;
   color: #9a8d86;
   font-family: var(--workspace-font-label);
-  font-size: 7.5px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -1184,7 +1184,7 @@
   margin-top: 4px;
   color: #4b423d;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 760;
 }
 
@@ -1192,7 +1192,7 @@
   display: block;
   margin-top: 2px;
   color: #988f88;
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 400;
 }
 
@@ -1221,7 +1221,7 @@
   color: #534943;
   padding: 5px 7px;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 600;
   margin-top: 2px;
   outline: none;
@@ -1241,7 +1241,7 @@
   background: #f7f4f2;
   color: #776d67;
   font-family: var(--workspace-font-label);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   margin-top: 2px;
@@ -1283,7 +1283,7 @@
   border-radius: 999px;
   color: #756b64;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.16s ease;
@@ -1313,7 +1313,7 @@
   border-radius: 999px;
   background: #f0e6de;
   font-family: var(--workspace-font-label);
-  font-size: 8px;
+  font-size: var(--type-small);
   color: #6e625b;
   font-weight: 700;
 }
@@ -1337,9 +1337,9 @@
   margin: 0;
   color: #282320;
   font-family: var(--workspace-font-body);
-  font-size: 13.5px;
+  font-size: var(--type-body);
   font-weight: 750;
-  line-height: 18.9px;
+  line-height: 1.45;
   letter-spacing: -0.112px;
 }
 
@@ -1347,9 +1347,9 @@
   margin-top: 3px;
   color: #887d76;
   font-family: var(--workspace-font-body);
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 400;
-  line-height: 15.225px;
+  line-height: 1.45;
   letter-spacing: 0.092px;
 }
 
@@ -1384,9 +1384,9 @@
   border-radius: 10px;
   padding: 7px 10px;
   font-family: var(--workspace-font-body);
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 750;
-  line-height: 14.7px;
+  line-height: 1.45;
   letter-spacing: 0.092px;
   cursor: pointer;
   transition:
@@ -1422,7 +1422,7 @@
   border-radius: 11px !important;
   padding: 7px 9px !important;
   font-family: var(--workspace-font-body) !important;
-  font-size: 10.5px !important;
+  font-size: var(--type-body) !important;
   font-weight: 750 !important;
   line-height: 14.7px !important;
   letter-spacing: 0.092px !important;
@@ -1504,9 +1504,9 @@
 .stage-num {
   color: #98a2b3;
   font-family: var(--workspace-font-label);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 400;
-  line-height: 13.3px;
+  line-height: 1.45;
   letter-spacing: 0.76px;
   text-transform: uppercase;
 }
@@ -1526,9 +1526,9 @@
   margin: 0;
   color: #1d1917;
   font-family: var(--workspace-font-body);
-  font-size: 12.5px;
+  font-size: var(--type-body);
   font-weight: 750;
-  line-height: 17.5px;
+  line-height: 1.45;
   letter-spacing: -0.037px;
   overflow-wrap: anywhere;
 }
@@ -1548,9 +1548,9 @@
   background: #f6f1ed;
   color: #6f655f;
   font-family: var(--workspace-font-label);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 400;
-  line-height: 13.3px;
+  line-height: 1.45;
   white-space: nowrap;
 }
 
@@ -1583,12 +1583,12 @@
 
 .pw-stage-edit {
   color: #9a8e87;
-  font-size: 12.5px;
+  font-size: var(--type-body);
 }
 
 .pw-stage-delete {
   color: #98a2b3;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 
 .pw-stage-edit:hover,
@@ -1747,8 +1747,8 @@
   margin: 0;
   color: #1d1917;
   font-family: var(--workspace-font-body);
-  font-size: 11.5px;
-  line-height: 16.1px;
+  font-size: var(--type-body);
+  line-height: 1.45;
   font-weight: 750;
   letter-spacing: 0.034px;
   flex: 1;
@@ -1763,11 +1763,11 @@
 
 .state {
   font-family: var(--workspace-font-label);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   text-transform: uppercase;
   letter-spacing: 0.57px;
   font-weight: 400;
-  line-height: 13.3px;
+  line-height: 1.45;
   border: 1px solid;
   border-radius: 4px;
   padding: 3px 5px;
@@ -1850,8 +1850,8 @@
   margin: 6px 0 0;
   color: #6a625d;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
-  line-height: 15px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   letter-spacing: 0.117px;
 }
 
@@ -1864,9 +1864,9 @@
 
 .dept, .member {
   font-family: var(--workspace-font-label);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 400;
-  line-height: 13.3px;
+  line-height: 1.45;
   border-radius: 999px;
   padding: 3px 5px;
   border: 1px solid;
@@ -1916,8 +1916,8 @@
   flex: 1 1 auto;
   min-width: 0;
   font-family: var(--workspace-font-label);
-  font-size: 9.5px;
-  line-height: 13.3px;
+  font-size: var(--type-small);
+  line-height: 1.45;
   color: #81756d;
 }
 
@@ -1928,9 +1928,9 @@
   min-width: max-content;
   color: #d24f27;
   font-family: var(--workspace-font-body);
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 800;
-  line-height: 14px;
+  line-height: 1.45;
   letter-spacing: 0.117px;
   text-decoration: none;
   white-space: nowrap;
@@ -1968,7 +1968,7 @@
 
 .dep-title {
   font-family: var(--workspace-font-label);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1977,7 +1977,7 @@
 
 .dep-state {
   font-family: var(--workspace-font-label);
-  font-size: 7.5px;
+  font-size: var(--type-small);
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2040,7 +2040,7 @@
   min-width: 0;
   margin: 0;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
   line-height: 1.35;
   color: #201b18;
@@ -2052,7 +2052,7 @@
 
 
 .dep-mini-meta {
-  font-size: 9px;
+  font-size: var(--type-small);
   color: #7c7068;
   font-weight: 500;
   white-space: nowrap;
@@ -2086,7 +2086,7 @@
   border: 1px solid #d4cac2;
   background: #ffffff;
   color: #382e28;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 650;
   text-decoration: none;
   box-shadow: 0 1px 2px rgba(44, 38, 34, 0.04);
@@ -2106,7 +2106,7 @@
   border: none;
   background: transparent;
   color: #62554d;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -2194,7 +2194,7 @@
   display: block;
   margin-bottom: 3px;
   color: #cb4d22;
-  font: 750 7px/1.2 var(--workspace-font-label);
+  font: 750 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.08em;
 }
 
@@ -2249,20 +2249,20 @@
   border-radius: 50%;
   background: #f7e1d4;
   color: #a94724;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 900;
 }
 
 .dependency-override-notice strong {
   display: block;
   color: #5a3e31;
-  font-size: 10.5px;
+  font-size: var(--type-body);
 }
 
 .dependency-override-notice p {
   margin: 3px 0 0;
   color: #8a7468;
-  font-size: 9px;
+  font-size: var(--type-small);
   line-height: 1.45;
 }
 
@@ -2284,7 +2284,7 @@
 .dependency-override-flow span {
   display: block;
   color: #91847c;
-  font: 700 8px/1.2 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2293,7 +2293,7 @@
   display: block;
   margin-top: 4px;
   color: #443a35;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -2313,7 +2313,7 @@
   display: block;
   margin-bottom: 6px;
   color: #655850;
-  font: 750 9px/1.2 var(--workspace-font-label);
+  font: 750 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -2327,7 +2327,7 @@
   border-radius: 8px;
   background: #ffffff;
   color: #3f3733;
-  font: 400 10.5px/1.5 var(--workspace-font-body);
+  font: 400 var(--type-body)/1.5 var(--workspace-font-body);
   resize: vertical;
   outline: 0;
 }
@@ -2347,7 +2347,7 @@
   border-radius: 7px;
   background: #fef3f2;
   color: #b42318;
-  font-size: 9px;
+  font-size: var(--type-small);
   line-height: 1.4;
 }
 
@@ -2363,7 +2363,7 @@
   min-height: 32px;
   padding: 7px 11px;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 750;
 }
 
@@ -2395,9 +2395,9 @@
   border-radius: 7px;
   padding: 8px;
   font-family: var(--workspace-font-body);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 400;
-  line-height: 11.2px;
+  line-height: 1.45;
   letter-spacing: 0.206px;
   cursor: pointer;
   display: flex;
@@ -2443,7 +2443,7 @@
 
 .pw-empty-stage-state p {
   color: #766d67;
-  font-size: 11px;
+  font-size: var(--type-body);
   margin: 6px 0 16px;
   max-width: 360px;
 }
@@ -2554,7 +2554,7 @@
 .project-back-link {
   display: inline-block;
   margin-bottom: 16px;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 .project-overview-header {
   display: flex;
@@ -2592,14 +2592,14 @@
 .project-status-panel > p {
   margin: 0;
   color: #667085;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 .project-status-control {
   display: grid;
   gap: 6px;
   color: #475467;
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 .project-status-control select {
@@ -2617,7 +2617,7 @@
   border-radius: 8px;
   background: #fef3f2;
   color: #b42318;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 .project-overview-grid {
   display: grid;
@@ -2646,27 +2646,27 @@
 .project-overview-card dt {
   color: #98a2b3;
   font:
-    750 10px/1 var(--workspace-font-label);
+    750 var(--type-small)/1 var(--workspace-font-label);
   text-transform: uppercase;
 }
 .project-overview-card dd {
   margin: 6px 0 0;
   color: #344054;
-  font-size: 13px;
+  font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
 .project-overview-card dd span {
   display: block;
   margin-top: 3px;
   color: #98a2b3;
-  font-size: 11px;
+  font-size: var(--type-body);
 }
 .project-ownership-note {
   margin: 18px 0 0;
   padding-top: 14px;
   border-top: 1px solid #eaecf0;
   color: #667085;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 .project-detail-ventures {
@@ -2681,14 +2681,14 @@
   border-radius: 999px;
   color: #475467;
   background: #f9fafb;
-  font-size: 12px;
+  font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
 .project-detail-ventures small {
   margin-left: 3px;
   color: #98a2b3;
   font:
-    750 10px/1 var(--workspace-font-label);
+    750 var(--type-small)/1 var(--workspace-font-label);
 }
 .project-overview-state {
   min-height: 180px;
@@ -2742,13 +2742,13 @@
 }
 .projects-dialog-header p:last-child {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 .projects-dialog-eyebrow {
   display: block;
   margin-bottom: 3px;
   color: #9b5a3f;
-  font: 700 9px/1.2 var(--workspace-font-label);
+  font: 700 var(--type-small)/1.2 var(--workspace-font-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2767,7 +2767,7 @@
   border-radius: 999px;
   background: #f8f4f1;
   color: #6f655f;
-  font: 400 9px/1 var(--workspace-font-label);
+  font: 400 var(--type-small)/1 var(--workspace-font-label);
   white-space: nowrap;
 }
 .projects-icon-button {
@@ -2789,7 +2789,7 @@
   display: grid;
   gap: 6px;
   color: #344054;
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 .projects-field input,
@@ -2813,7 +2813,7 @@
 .projects-field small,
 .projects-field-error {
   color: #b42318;
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 500;
 }
 .projects-venture-field {
@@ -2827,7 +2827,7 @@
 .projects-venture-field > p {
   margin: 0;
   color: #667085;
-  font-size: 12px;
+  font-size: var(--type-body);
   font-weight: 400;
 }
 .projects-venture-options {
@@ -2857,7 +2857,7 @@
   display: block;
   margin-top: 2px;
   color: #98a2b3;
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 .projects-options-state,
 .projects-save-error {
@@ -2865,7 +2865,7 @@
   border-radius: 8px;
   background: #f9fafb;
   color: #475467;
-  font-size: 13px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 .projects-options-state {
@@ -2966,7 +2966,7 @@
   max-width: 680px;
   margin: 0;
   color: #667085;
-  font-size: 13px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 .workflow-heading-actions {
@@ -2985,7 +2985,7 @@
   padding: 7px 10px;
   background: #ecfdf3;
   color: #067647;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 .workflow-closed-note {
@@ -3031,7 +3031,7 @@
 .workflow-stage > header span {
   color: #f4511e;
   font:
-    800 9px/1 var(--workspace-font-label);
+    800 var(--type-small)/1 var(--workspace-font-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -3044,7 +3044,7 @@
 .workflow-stage > header p {
   margin: 6px 0 0;
   color: #7b7068;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -3055,7 +3055,7 @@
   padding: 4px;
   color: #8a7c73;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 .workflow-icon-button:hover {
@@ -3085,7 +3085,7 @@
   background: transparent;
   color: #8a7c73;
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--type-small);
   font-weight: 750;
 }
 .workflow-state {
@@ -3098,7 +3098,7 @@
   color: #6f655f;
   background: #f6f1ed;
   font:
-    750 8px/1 var(--workspace-font-label);
+    750 var(--type-small)/1 var(--workspace-font-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
@@ -3123,7 +3123,7 @@
 .workflow-outcome-card > p {
   margin: 0;
   color: #7b7068;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -3139,7 +3139,7 @@
   background: #f2f4f7;
   color: #475467;
   font:
-    750 8px/1 var(--workspace-font-label);
+    750 var(--type-small)/1 var(--workspace-font-label);
 }
 .workflow-outcome-card .workflow-prerequisite-note,
 .workflow-outcome-card .card-prereq {
@@ -3161,13 +3161,13 @@
 }
 
 .card-prereq-icon {
-  font-size: 11px;
+  font-size: var(--type-body);
   color: #f4511e;
   line-height: 1;
 }
 
 .card-prereq-title {
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3185,7 +3185,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--type-body);
   color: #443026;
 }
 
@@ -3197,7 +3197,7 @@
 }
 
 .card-prereq-badge {
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 700;
   text-transform: uppercase;
   padding: 2px 7px;
@@ -3226,7 +3226,7 @@
   padding-top: 10px;
   border-top: 1px solid #eee8e4;
   color: #c63f16;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
   text-decoration: none;
 }
@@ -3236,7 +3236,7 @@
 .workflow-stage-empty {
   margin: 8px 2px;
   color: #98a2b3;
-  font-size: 11px;
+  font-size: var(--type-body);
   text-align: center;
 }
 .workflow-add-outcome {
@@ -3248,7 +3248,7 @@
   background: rgba(255, 255, 255, 0.45);
   color: #7b7068;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 .workflow-add-outcome:hover {
@@ -3263,7 +3263,7 @@
   padding: 11px;
   background: #f9fafb;
   color: #667085;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.45;
 }
 .workflow-criteria-builder,
@@ -3285,19 +3285,19 @@
 .workflow-criteria-header legend,
 .workflow-prerequisite-field legend {
   padding: 0;
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 .workflow-criteria-header p,
 .workflow-prerequisite-field > p {
   margin: 4px 0 0;
   color: #667085;
-  font-size: 11px;
+  font-size: var(--type-body);
   line-height: 1.4;
 }
 .workflow-criteria-header .projects-secondary-button {
   padding: 7px 9px;
-  font-size: 11px;
+  font-size: var(--type-body);
 }
 .workflow-criteria-list {
   display: grid;
@@ -3319,7 +3319,7 @@
   background: #fff1eb;
   color: #c63f16;
   font:
-    800 10px/1 var(--workspace-font-label);
+    800 var(--type-small)/1 var(--workspace-font-label);
 }
 .workflow-criterion-row label {
   min-width: 0;
@@ -3360,7 +3360,7 @@
   border-radius: 8px;
   padding: 8px;
   color: #475467;
-  font-size: 11px;
+  font-size: var(--type-body);
 }
 .workflow-prerequisite-options input {
   accent-color: #f4511e;
@@ -3383,7 +3383,7 @@
   background: #fff;
   box-shadow: 0 18px 46px rgba(16, 24, 40, 0.2);
   color: #475467;
-  font-size: 12px;
+  font-size: var(--type-body);
 }
 .workflow-editor-loading button {
   border: 0;
@@ -3411,7 +3411,7 @@
   max-width: 680px;
   margin: 0;
   color: #667085;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 .project-members-loading {
@@ -3454,7 +3454,7 @@
   border-radius: 11px;
   background: #282320;
   color: #fff;
-  font: 750 9px/1 var(--workspace-font-label);
+  font: 750 var(--type-small)/1 var(--workspace-font-label);
 }
 .project-member-identity > div,
 .project-member-outcomes {
@@ -3463,21 +3463,21 @@
 .project-member-identity h3 {
   margin: 0;
   color: #344054;
-  font-size: 13px;
+  font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
 .project-member-identity p,
 .project-member-outcomes p {
   margin: 3px 0 0;
   color: #667085;
-  font-size: 10px;
+  font-size: var(--type-small);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .project-member-outcomes > span,
 .project-member-access > span {
   color: #98a2b3;
-  font: 750 9px/1 var(--workspace-font-label);
+  font: 750 var(--type-small)/1 var(--workspace-font-label);
   text-transform: uppercase;
 }
 .project-member-access {
@@ -3493,12 +3493,12 @@
   padding: 7px;
   color: #344054;
   background: #fff;
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 .project-member-access strong {
   color: #344054;
-  font: 800 10px/1 var(--workspace-font-label);
+  font: 800 var(--type-small)/1 var(--workspace-font-label);
 }
 .workflow-outcome-details .project-back-link {
   margin-bottom: 12px;
@@ -3520,14 +3520,14 @@
   margin: 0 0 10px;
   color: #344054;
   font:
-    800 10px/1 var(--workspace-font-label);
+    800 var(--type-small)/1 var(--workspace-font-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .workflow-detail-card p,
 .workflow-detail-card li {
   color: #475467;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -3582,7 +3582,7 @@
 
 .vw-add-project-kicker {
   font-family: var(--workspace-font-label);
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 800;
   color: #cb4d22;
   text-transform: uppercase;
@@ -3592,7 +3592,7 @@
 
 .vw-add-project-title {
   font-family: var(--workspace-font-body);
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 750;
   color: #1d1917;
   margin: 0;
@@ -3602,7 +3602,7 @@
   background: none;
   border: 0;
   padding: 4px 6px;
-  font-size: 13px;
+  font-size: var(--type-body);
   color: #756b64;
   cursor: pointer;
   border-radius: 6px;
@@ -3642,18 +3642,18 @@
   gap: 4px;
 }
 
-.vw-add-project-field label {
+:is(.vw-add-project-field label, .venture-project-dialog label, .venture-project-dialog legend) {
   font-family: var(--workspace-font-label);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: #7a6458;
 }
 
-.vw-add-project-field input,
-.vw-add-project-field textarea,
-.vw-add-project-field select {
+:is(.vw-add-project-field input, .venture-project-dialog input),
+:is(.vw-add-project-field textarea, .venture-project-dialog textarea),
+:is(.vw-add-project-field select, .venture-project-dialog select) {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid #d9d1cb;
@@ -3661,25 +3661,25 @@
   background: #ffffff;
   color: #332f2c;
   font-family: var(--workspace-font-body);
-  font-size: 10.5px;
+  font-size: var(--type-body);
   padding: 7px 9px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.vw-add-project-field input::placeholder,
-.vw-add-project-field textarea::placeholder {
+:is(.vw-add-project-field input, .venture-project-dialog input)::placeholder,
+:is(.vw-add-project-field textarea, .venture-project-dialog textarea)::placeholder {
   color: #a89f97;
 }
 
-.vw-add-project-field input:focus,
-.vw-add-project-field textarea:focus,
-.vw-add-project-field select:focus {
+:is(.vw-add-project-field input, .venture-project-dialog input):focus,
+:is(.vw-add-project-field textarea, .venture-project-dialog textarea):focus,
+:is(.vw-add-project-field select, .venture-project-dialog select):focus {
   border-color: #cb4d22;
   box-shadow: 0 0 0 2px rgba(203, 77, 34, 0.15);
 }
 
-.vw-add-project-field textarea {
+:is(.vw-add-project-field textarea, .venture-project-dialog textarea) {
   min-height: 60px;
   resize: vertical;
   line-height: 1.4;
@@ -3692,7 +3692,7 @@
 }
 
 .vw-add-project-loading-text {
-  font-size: 10.5px;
+  font-size: var(--type-body);
   color: #7a6458;
   padding: 4px 0;
 }
@@ -3713,7 +3713,7 @@
   border-radius: 8px;
   background: #faf7f4;
   color: #625750;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3748,7 +3748,7 @@
   border-radius: 0 6px 6px 0;
   padding: 8px 10px;
   color: #6f594d;
-  font-size: 9px;
+  font-size: var(--type-small);
   line-height: 1.5;
   font-style: normal;
 }
@@ -3764,37 +3764,37 @@
   border-radius: 0 0 8px 8px;
 }
 
-.vw-add-project-btn-cancel {
+:is(.vw-add-project-btn-cancel, .venture-project-dialog .registry-secondary-button) {
   background: #fffdfa;
   border: 1px solid #d7cec7;
   border-radius: 11px;
   color: #4d4541;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 600;
   padding: 7px 14px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.vw-add-project-btn-cancel:hover:not(:disabled) {
+:is(.vw-add-project-btn-cancel, .venture-project-dialog .registry-secondary-button):hover:not(:disabled) {
   background: #f4efeb;
   border-color: #c5bcb5;
   color: #1d1917;
 }
 
-.vw-add-project-btn-cancel:disabled {
+:is(.vw-add-project-btn-cancel, .venture-project-dialog .registry-secondary-button):disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.vw-add-project-btn-create {
+:is(.vw-add-project-btn-create, .venture-project-dialog .registry-primary-button) {
   background: #cb4d22;
   border: 1px solid #cb4d22;
   border-radius: 11px;
   color: #ffffff;
   font-family: var(--workspace-font-body);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 750;
   padding: 7px 14px;
   cursor: pointer;
@@ -3802,12 +3802,12 @@
   box-shadow: 0 2px 6px rgba(203, 77, 34, 0.25);
 }
 
-.vw-add-project-btn-create:hover:not(:disabled) {
+:is(.vw-add-project-btn-create, .venture-project-dialog .registry-primary-button):hover:not(:disabled) {
   background: #b44018;
   border-color: #b44018;
 }
 
-.vw-add-project-btn-create:disabled {
+:is(.vw-add-project-btn-create, .venture-project-dialog .registry-primary-button):disabled {
   opacity: 0.55;
   cursor: not-allowed;
   box-shadow: none;
@@ -3815,7 +3815,7 @@
 
 .vw-modal-subtitle {
   color: #7b7068;
-  font-size: 10px;
+  font-size: var(--type-small);
   margin: 3px 0 0;
   font-family: var(--workspace-font-body);
 }
@@ -3860,7 +3860,7 @@
 .pw-field-hint {
   margin-left: 5px;
   color: #9c9189;
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
@@ -3883,7 +3883,7 @@
   border-radius: 8px;
   background: #faf8f6;
   color: #625852;
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 600;
   cursor: pointer;
   text-transform: none;
@@ -3946,7 +3946,7 @@
 .pw-criteria-builder-head p {
   margin: 3px 0 0;
   color: #91857e;
-  font-size: 9px;
+  font-size: var(--type-small);
   line-height: 1.45;
   font-family: var(--workspace-font-body);
   text-transform: none;
@@ -3962,7 +3962,7 @@
   border-radius: 999px;
   padding: 4px 10px;
   font-family: var(--workspace-font-body);
-  font-size: 9.5px;
+  font-size: var(--type-small);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3994,7 +3994,7 @@
   border-radius: 7px;
   background: #f1ece8;
   color: #8b7f78;
-  font: 750 9px var(--workspace-font-label);
+  font: 750 var(--type-small) var(--workspace-font-label);
 }
 
 .pw-criterion-row input {
@@ -4007,7 +4007,7 @@
   background: #fff;
   color: #4a423d;
   font-family: var(--workspace-font-body);
-  font-size: 10.5px;
+  font-size: var(--type-body);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -4027,7 +4027,7 @@
   border-radius: 8px;
   background: #fff;
   color: #9b8e87;
-  font-size: 13px;
+  font-size: var(--type-body);
   line-height: 1;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -4046,7 +4046,7 @@
 }
 
 .vw-empty-note {
-  font-size: 10px;
+  font-size: var(--type-small);
   color: #9c9189;
   font-style: italic;
   margin: 2px 0 0;
@@ -4093,7 +4093,7 @@
 }
 
 .pw-delete-confirm-message {
-  font-size: 13px;
+  font-size: var(--type-body);
   color: #4a4039;
   line-height: 1.5;
   margin: 0;
@@ -4112,7 +4112,7 @@
   background: #fffbf0;
   border: 1px solid #f3e5b5;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: var(--type-body);
   color: #7c5e10;
   line-height: 1.45;
 }
@@ -4139,7 +4139,7 @@
   background: #dc2626;
   color: #ffffff;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--type-body);
   padding: 7px 16px;
   border-radius: 7px;
   cursor: pointer;
@@ -4174,7 +4174,7 @@
 .pw-project-delete-message {
   margin: 0 0 12px;
   color: #443b36;
-  font-size: 12px;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -4206,7 +4206,7 @@
   background: #bc5531;
   color: #ffffff;
   box-shadow: 0 7px 16px rgba(169, 63, 28, 0.13);
-  font-size: 8px;
+  font-size: var(--type-small);
   font-weight: 740;
   line-height: 1.25;
   white-space: nowrap;
@@ -4231,7 +4231,7 @@
 .pw-outcome-detail-delete-btn,
 .pw-delete-outcome-button {
   padding: 4px 10px;
-  font-size: 10.5px;
+  font-size: var(--type-body);
   font-weight: 700;
   border-radius: 7px;
   border: 1px solid #fecaca;
@@ -4345,7 +4345,7 @@
 .pw-chat-page-heading p {
   margin: 4px 0 0;
   color: #968981;
-  font-size: 10px;
+  font-size: var(--type-small);
   line-height: 1.4;
 }
 

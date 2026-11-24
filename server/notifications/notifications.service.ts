@@ -82,6 +82,26 @@ export function toNotification(record: NotificationRecord): Notification {
     id: record.id,
     type: record.type,
     actor: record.actorMember,
+    ...(record.type === 'FINANCIAL_REVIEW' &&
+    record.data &&
+    typeof record.data === 'object' &&
+    !Array.isArray(record.data) &&
+    typeof record.data.ventureId === 'string' &&
+    typeof record.data.message === 'string'
+      ? {
+          financialReview: {
+            ventureId: record.data.ventureId,
+            message: record.data.message,
+          },
+        }
+      : {}),
+    ...(record.type === 'WORK_VERIFICATION' &&
+    record.data &&
+    typeof record.data === 'object' &&
+    !Array.isArray(record.data) &&
+    typeof record.data.message === 'string'
+      ? { workVerificationMessage: record.data.message }
+      : {}),
     project: record.project,
     outcome: record.outcome,
     newAccessLevel:

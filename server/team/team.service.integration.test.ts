@@ -1,3 +1,4 @@
+import { WorkContributionsService } from '../work-sessions/work-contributions.service';
 import 'dotenv/config';
 import type { Member } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
@@ -8,7 +9,7 @@ import { TeamService } from './team.service';
 
 const runDatabaseIntegration = process.env.RUN_DATABASE_INTEGRATION === '1';
 const prisma = new PrismaService();
-const workSessions = new WorkSessionsService(prisma);
+const workSessions = new WorkSessionsService(prisma, new WorkContributionsService(prisma));
 const service = new TeamService(prisma, workSessions);
 const runId = `team-integration-${randomUUID()}`;
 
@@ -62,7 +63,7 @@ describe.runIf(runDatabaseIntegration)('TeamService database integration', () =>
         status: 'COMPLETED',
       },
     });
-    await workSessions.timeIn(workingMember);
+    await workSessions.timeIn(workingMember, { ventureId, projectId: null, acknowledgeReviews: true });
   }, 30_000);
 
   afterAll(async () => {
@@ -72,6 +73,7 @@ describe.runIf(runDatabaseIntegration)('TeamService database integration', () =>
     await prisma.workSession.deleteMany({
       where: { memberId: { in: memberIds } },
     });
+    await prisma.ventureMembership.deleteMany({ where: { ventureId } });
     await prisma.member.deleteMany({ where: { id: { in: memberIds } } });
     if (ventureId) {
       await prisma.venture.deleteMany({ where: { id: ventureId } });

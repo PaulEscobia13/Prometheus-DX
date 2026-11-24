@@ -881,8 +881,8 @@ function MemberDialog({
             <label className="registry-field">
               <span>Workspace role</span>
               <select {...register('workspaceRole')}>
-                <option value="MEMBER">Member</option>
-                <option value="ADMINISTRATOR">Administrator</option>
+                <option value="MEMBER">Employee</option>
+                <option value="ADMINISTRATOR">Admin</option>
               </select>
             </label>
             <label className="registry-field">
@@ -1320,6 +1320,12 @@ export function RegistryPage({ accessToken, membersOnly = false }: { accessToken
       </div>
 
       </>}
+      {membersOnly && (
+        <header className="registry-page-header">
+          <div><h1>Registry</h1><p>Manage workspace members, invitations, and account access.</p></div>
+          <div className="registry-access-pill"><span aria-hidden="true" />Administrator access</div>
+        </header>
+      )}
       <div className="registry-content-grid">
         {!membersOnly && <section className="registry-panel" aria-labelledby="ventures-title">
           <header className="registry-panel-header">
@@ -1490,8 +1496,8 @@ export function RegistryPage({ accessToken, membersOnly = false }: { accessToken
                     }
                   >
                     <option value="ALL">All roles</option>
-                    <option value="ADMINISTRATOR">Administrator</option>
-                    <option value="MEMBER">Member</option>
+                    <option value="ADMINISTRATOR">Admin</option>
+                    <option value="MEMBER">Employee</option>
                   </select>
                 </label>
               </div>

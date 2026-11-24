@@ -83,4 +83,74 @@ describe.runIf(process.env.RUN_DATABASE_INTEGRATION === '1')('venture persistenc
     const [privileges] = await db.$queryRaw<{ allowed: boolean }[]>`SELECT has_table_privilege('authenticated', 'public.venture_memberships', 'SELECT') AS allowed`;
     expect(privileges.allowed).toBe(false);
   });
+  it('limits custom roles to their venture and audits creation', async () => {
+    const role = 'Design Lead';
+    const input = { memberId: founder.id, roles: ['CEO', role], permissions: [], founder: true, active: true };
+    await expect(service.createRole(founder, first, role)).rejects.toThrow('permission');
+    await service.createRole(admin, first, role);
+    await expect(service.createRole(admin, first, 'design lead')).rejects.toThrow('already exists');
+    await expect(service.membership(admin, second, input)).rejects.toThrow('defined for this venture');
+    await service.membership(admin, first, input);
+    const detail = await service.detail(founder, first);
+    expect(detail.availableRoles).toContain(role);
+    expect(detail.members.find((member) => member.memberId === founder.id)?.roles).toEqual(input.roles);
+    expect(await db.ventureAuditEvent.count({ where: { ventureId: first, action: 'ROLE_CREATED' } })).toBe(1);
+    await expect(service.updateRole(admin, first, role, null)).rejects.toThrow('used by');
+    await expect(service.updateRole(admin, first, 'CEO', null)).rejects.toThrow('Custom venture role not found');
+    await service.createRole(admin, first, 'Producer');
+    await service.updateRole(admin, first, 'Producer', 'Project Producer');
+    expect((await service.detail(admin, first)).availableRoles).toContain('Project Producer');
+    await service.updateRole(admin, first, 'Project Producer', null);
+    expect((await service.detail(admin, first)).availableRoles).not.toContain('Project Producer');
+    expect(await db.ventureAuditEvent.count({ where: { ventureId: first, action: 'ROLE_DELETED' } })).toBe(1);
+  });
+  it('persists audited policy changes and restricts financial settings', async () => {
+      await service.membership(admin, first, {
+        memberId: founder.id,
+        founder: true,
+        roles: ['CEO'],
+        permissions: ['venture.manage'],
+        active: true,
+      });
+      try {
+        await service.savePolicy(admin, first, {
+          section: 'finance',
+          policy: 'Quarterly internal audit.',
+        });
+        await service.savePolicy(admin, first, {
+          section: 'contribution',
+          policy: 'Verify hours monthly.',
+        });
+        await expect(
+          service.savePolicy(founder, first, {
+            section: 'finance',
+            policy: 'Unauthorized change.',
+          }),
+        ).rejects.toThrow('permission');
+        const adminView = VentureDetailSchema.parse(
+          JSON.parse(JSON.stringify(await service.detail(admin, first))),
+        );
+        const founderView = VentureDetailSchema.parse(
+          JSON.parse(JSON.stringify(await service.detail(founder, first))),
+        );
+        expect(adminView.policies.finance).toBe('Quarterly internal audit.');
+        expect(founderView.policies.finance).toBeUndefined();
+        expect(founderView.venture.canManage).toBe(false);
+        expect(founderView.venture.canManageMembers).toBe(false);
+        expect(founderView.policies.contribution).toBe('Verify hours monthly.');
+        expect(
+          adminView.history.filter(
+            (event) => event.action === 'VENTURE_POLICY_UPDATED',
+          ),
+        ).toHaveLength(2);
+      } finally {
+        await service.membership(admin, first, {
+          memberId: founder.id,
+          founder: false,
+          roles: [],
+          permissions: [],
+          active: false,
+        });
+      }
+    });
 });

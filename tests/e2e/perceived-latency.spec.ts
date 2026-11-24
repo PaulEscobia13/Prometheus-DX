@@ -170,10 +170,9 @@ test('records cold and warm perceived navigation timings', async ({ page }) => {
     await restored;
   }
 
-  const registryLink = page.getByRole('link', {
-    name: 'Registry',
-    exact: true,
-  });
+  const accountMenu = page.getByRole('button', { name: 'Open account menu' });
+  await accountMenu.click();
+  const registryLink = page.getByRole('menuitem', { name: 'Registry', exact: true });
   if (await registryLink.isVisible()) {
     await registryLink.hover();
     await page.waitForTimeout(50);
@@ -185,11 +184,15 @@ test('records cold and warm perceived navigation timings', async ({ page }) => {
     ).toBeVisible();
     metrics.registryWarm = await timeNavigation(
       page,
-      () => registryLink.click(),
+      async () => {
+        await accountMenu.click();
+        await registryLink.click();
+      },
       page.getByRole('heading', { name: 'Registry' }),
       /\/api\/registry(?:\?.*)?$/,
     );
   }
 
+  if (await page.getByRole('menu', { name: 'Account menu' }).isVisible()) await accountMenu.click();
   console.log(`PERCEIVED_LATENCY ${JSON.stringify(metrics)}`);
 });

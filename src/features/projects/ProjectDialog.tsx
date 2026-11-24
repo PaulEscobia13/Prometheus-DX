@@ -12,6 +12,7 @@ export function ProjectDialog({
   subtitle,
   tag,
   ariaLabel,
+  creation = false,
 }: {
   title: string;
   children: ReactNode;
@@ -23,6 +24,7 @@ export function ProjectDialog({
   subtitle?: string;
   tag?: string;
   ariaLabel?: string;
+  creation?: boolean;
 }) {
   const dialog = useRef<HTMLElement>(null);
   const previousFocus = useRef(document.activeElement as HTMLElement | null);
@@ -47,7 +49,7 @@ export function ProjectDialog({
       if (event.key === 'Tab') {
         const controls = Array.from(
           dialog.current?.querySelectorAll<HTMLElement>(
-            'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]',
+            'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href]',
           ) ?? [],
         );
         const first = controls[0],
@@ -84,19 +86,33 @@ export function ProjectDialog({
         aria-label={ariaLabel ?? title}
         tabIndex={-1}
       >
-        <header className="projects-dialog-header">
+        <header
+          className={
+            creation ? 'vw-add-project-header' : 'projects-dialog-header'
+          }
+        >
           <div className="projects-dialog-heading">
             {eyebrow && (
-              <span className="projects-dialog-eyebrow">{eyebrow}</span>
+              <span
+                className={
+                  creation ? 'vw-add-project-kicker' : 'projects-dialog-eyebrow'
+                }
+              >
+                {eyebrow}
+              </span>
             )}
-            <h2>{title}</h2>
+            <h2 className={creation ? 'vw-add-project-title' : undefined}>
+              {title}
+            </h2>
             {subtitle && <p>{subtitle}</p>}
           </div>
           <div className="projects-dialog-header-actions">
             {tag && <span className="projects-dialog-tag">{tag}</span>}
             <button
               type="button"
-              className="projects-icon-button"
+              className={
+                creation ? 'vw-add-project-close' : 'projects-icon-button'
+              }
               aria-label={`Close ${ariaLabel ?? title}`}
               disabled={pending}
               onClick={onClose}
@@ -105,7 +121,9 @@ export function ProjectDialog({
             </button>
           </div>
         </header>
-        <div className={`projects-dialog-body ${bodyClassName}`.trim()}>
+        <div
+          className={`${creation ? 'vw-add-project-body' : 'projects-dialog-body'} ${bodyClassName}`.trim()}
+        >
           {children}
         </div>
       </section>

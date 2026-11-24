@@ -1126,10 +1126,32 @@ Projects and Outcomes retain their existing grouping links, now exposed as ventu
 Implementation evidence and pending verification live in .docs/phases/post-release-01-ventures.md.
 
 
-## Registry consolidation (15 November 2026)
+## Feature A navigation and policies (19 November 2026)
 
-Venture settings, memberships, operational roles, and management grants live under Registry, not a separate primary navigation page.
-Registry has Ventures and Workspace members sections; workspace member administration remains Administrator-only.
-An explicitly authorized venture manager can open only the scoped venture configuration section, without requesting the administrative Registry overview or workspace member directory.
-The former /ventures browser route redirects to /registry for existing bookmarks.
-Venture API authorization is unchanged.
+Ventures is a primary navigation destination at `/ventures`. Each venture has a separate overview at `/ventures/:ventureId`.
+Registry is available from the sidebar account menu and remains Administrator-only for workspace identities, invitations, and membership administration.
+Admins manage venture settings, membership, and operating roles. Employees can view ventures where they have active membership.
+From Members & roles, administrators can add a custom operating role to an active venture and assign it through the membership editor.
+Role names are unique within a venture regardless of case, and General is reserved for members without an assigned role.
+Administrators can rename or delete custom roles that have no membership, schedule, or GHRR rate references.
+Admins edit equity, contribution, and financial policy notes. Financial policy notes are Admin-only.
+
+## Phase 2 — work attribution and verification
+
+New work sessions require active venture membership and optional accessible linked projects.
+Login prompts show pending independent founder reviews.
+Time In checks the queue again and permits explicit deferral, followed by venture selection.
+A completed founder shift automatically creates a verification request.
+Reviewers are captured at Time In using the venture's other founders.
+The contributor cannot approve personal work.
+All captured reviewers must approve before credits are issued.
+Clarification or rejection leaves attendance intact and permits an audited revision with a fresh review.
+A revision of approved work reverses the old credit record.
+Missing rates and missing reviewers block credit finalization.
+The local account switcher remains a development-only convenience.
+
+## Financials workflow (Phase 3)
+
+Open Financials and select a permitted venture. Overview, Cash wallet, Transactions, Founder cash contributions, Approvals and Financial history share one source of ledger data. Admins record company inflows/outflows, founder funding, loans, full repayments, full reimbursements and atomic transfers through the existing project-style modal. Active founders record their own documented personal expenses and optionally request 4× recognition at recording. Receipt attachments and economic references are required for personal expenses. Another assigned active founder receives a notification, opens Approvals, checks the receipt and records approval/rejection with notes. Credits issue once on approval. Reimbursement cancels those credits. Corrections use a reasoned reversal followed by a replacement record; transfers reverse together. Declined claims retain their notes; correcting a declined expense requires reversal and a replacement record. Unavailable-reviewer exceptions and partial settlement policies remain pending.
+
+Time In venture selection uses one-click venture cards. A sole GHRR rate is captured automatically; multiple rates require a role button. Project selection is omitted from this quick-start interaction, so new sessions start without project attribution. Pending review/defer checks still precede venture selection.

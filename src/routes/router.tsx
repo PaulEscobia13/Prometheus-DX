@@ -20,6 +20,8 @@ import {
   loadScheduleRoute,
   loadTeamRoute,
   loadVisiWorkRoute,
+  loadVenturesRoute,
+  loadFinancialsRoute,
 } from './route-modules';
 
 export const router = createBrowserRouter([
@@ -59,7 +61,8 @@ export const router = createBrowserRouter([
           { path: '/reports', lazy: loadReportsAnalyticsRoute },
           { path: '/notifications', lazy: loadNotificationsRoute },
           { path: '/registry', lazy: loadRegistryRoute },
-          { path: '/ventures', element: <Navigate to="/registry" replace /> },
+          { path: '/ventures/:ventureId?', lazy: loadVenturesRoute },
+          { path: '/financials', lazy: loadFinancialsRoute },
         ],
       },
     ],

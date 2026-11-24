@@ -1,6 +1,18 @@
 import { z } from 'zod';
 
-export const VentureRoleSchema = z.enum(['CEO', 'CTO', 'COO', 'DEVOPS']);
+export const defaultVentureRoles = ['CEO', 'CTO', 'COO', 'DEVOPS'] as const;
+export const VentureRoleSchema = z.string().trim().min(1).max(80);
+export const CreateVentureRoleSchema = z
+  .object({
+    name: VentureRoleSchema.regex(
+      /^[^\p{Cc}]+$/u,
+      'Enter a role name without control characters.',
+    ).refine(
+      (name) => name.toLowerCase() !== 'general',
+      'General is reserved for members without an assigned role.',
+    ),
+  })
+  .strict();
 export const VenturePermissionSchema = z.enum([
   'venture.manage',
   'venture.members.manage',
@@ -20,8 +32,12 @@ export const VentureMembershipRequestSchema = z
     founder: z.boolean(),
     roles: z
       .array(VentureRoleSchema)
-      .max(4)
-      .refine((v) => new Set(v).size === v.length, 'Choose each role once.'),
+      .refine(
+        (roles) =>
+          new Set(roles.map((role) => role.toLowerCase())).size ===
+          roles.length,
+        'Choose each role once.',
+      ),
     permissions: z
       .array(VenturePermissionSchema)
       .max(2)
@@ -45,12 +61,39 @@ export const VentureMembershipSchema = VentureMembershipRequestSchema.extend({
   joinedAt: z.string().datetime(),
   endedAt: z.string().datetime().nullable(),
 });
+const VenturePolicyTextSchema = z.string().trim().max(4000);
+export const VenturePolicyRequestSchema = z
+  .object({
+    section: z.enum(['equity', 'contribution', 'finance']),
+    policy: VenturePolicyTextSchema,
+  })
+  .strict();
+export type VenturePolicyRequest = z.infer<typeof VenturePolicyRequestSchema>;
+
 export const VentureDetailSchema = z.object({
   venture: VentureSummarySchema,
+  availableRoles: z.array(VentureRoleSchema),
+  policies: z.object({
+    equity: VenturePolicyTextSchema,
+    contribution: VenturePolicyTextSchema,
+    finance: VenturePolicyTextSchema.optional(),
+  }),
   members: z.array(VentureMembershipSchema),
   candidates: z.array(
     z.object({ id: z.string().uuid(), fullName: z.string() }),
   ),
+  workCredits: z
+    .object({
+      total: z.string(),
+      workers: z.array(
+        z.object({
+          memberId: z.string(),
+          name: z.string(),
+          credits: z.string(),
+        }),
+      ),
+    })
+    .optional(),
   history: z.array(
     z.object({
       id: z.string().uuid(),

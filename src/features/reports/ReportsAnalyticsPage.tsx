@@ -82,8 +82,8 @@ function ReportsSkeleton() {
       role="status"
       aria-label="Loading Reports & Analytics"
     >
-      <header className="reports-header">
-        <div className="reports-heading">
+      <header className="workspace-page-header reports-header">
+        <div className="workspace-page-heading reports-heading">
           <SkeletonLine width="108px" height={7} />
           <SkeletonLine width="218px" height={26} />
           <SkeletonLine width="356px" height={10} />
@@ -243,9 +243,9 @@ export function ReportsAnalyticsPage() {
 
   return (
     <section className="reports-page" aria-labelledby="reports-title">
-      <header className="reports-header">
-        <div className="reports-heading">
-          <span className="reports-kicker">OPERATING INTELLIGENCE</span>
+      <header className="workspace-page-header reports-header">
+        <div className="workspace-page-heading reports-heading">
+          <span className="workspace-page-kicker reports-kicker">OPERATING INTELLIGENCE</span>
           <h1 id="reports-title">Reports & Analytics</h1>
           <p>
             Project delivery, outcome pipeline, team capacity, and company
