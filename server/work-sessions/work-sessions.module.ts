@@ -1,3 +1,5 @@
+import { WorkContributionsService } from './work-contributions.service';
+import { WorkContributionsController } from './work-contributions.controller';
 import { Module } from '@nestjs/common';
 import { WorkSessionsController } from './work-sessions.controller';
 import { WorkSessionsService } from './work-sessions.service';
@@ -7,8 +9,8 @@ import { WorkSessionIdleCronController } from './work-session-idle-cron.controll
 
 @Module({
   imports: [NotificationsModule],
-  controllers: [WorkSessionsController, WorkSessionIdleCronController],
-  providers: [WorkSessionsService, WorkSessionIdleReminderService],
+  controllers: [WorkContributionsController, WorkSessionsController, WorkSessionIdleCronController],
+  providers: [WorkContributionsService, WorkSessionsService, WorkSessionIdleReminderService],
   exports: [WorkSessionsService],
 })
 export class WorkSessionsModule {}

@@ -169,11 +169,7 @@ function defaultFormValues(
   return schedule
     ? {
         targetWeeklyMinutes: schedule.targetWeeklyMinutes,
-        blocks: schedule.blocks.map(({ weekday, startTime, endTime }) => ({
-          weekday,
-          startTime,
-          endTime,
-        })),
+        blocks: schedule.blocks.map(({ weekday, startTime, endTime, ventureId, roleName }) => ({weekday,startTime,endTime,ventureId,roleName})),
       }
     : { targetWeeklyMinutes: 1_200, blocks: [] };
 }
@@ -340,7 +336,7 @@ function SchedulePageSkeleton() {
         </header>
         <section className="schedule-filters">
           <div className="schedule-filterbar">
-            {['People', 'Department', 'View', 'Time range'].map((label, index) => (
+            {['People', 'Venture', 'View', 'Time range'].map((label, index) => (
               <div key={label} className={index === 0 ? 'schedule-people-filter schedule-skeleton-filter' : 'schedule-filter-field schedule-skeleton-filter'}>
                 <span className="schedule-filter-control-label">{label}</span>
                 <span className="schedule-skeleton-line schedule-skeleton-control" />
@@ -422,7 +418,7 @@ export function SchedulePage() {
     () => requestedMemberId ?? member?.id ?? '',
   );
   const [selectedPeopleIds, setSelectedPeopleIds] = useState<string[] | null>(null);
-  const [departmentId, setDepartmentId] = useState('');
+  const [ventureId, setVentureId] = useState('');
   const [weekParam, setWeekParam] = useState<string | undefined>(undefined);
   const [selectedDay, setSelectedDay] = useState<Weekday | null>(null);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState<number | null>(null);
@@ -487,6 +483,7 @@ export function SchedulePage() {
     onSuccess: async (saved) => {
       queryClient.setQueryData(scheduleKeys.mine, { schedule: saved });
       await queryClient.invalidateQueries({ queryKey: scheduleKeys.team });
+      void queryClient.invalidateQueries({queryKey:['ghrr']});
       setConfiguring(false);
       setSelectedBlockIndex(null);
       setEditorMessage('');
@@ -701,14 +698,14 @@ export function SchedulePage() {
   const displayedRestDays = new Set(
     ownSchedule?.restDays ?? initialRestDays(ownSchedule?.blocks ?? []),
   );
-  const departments = Array.from(
-    new Map(members.map((item) => [item.department.id, item.department])).values(),
+  const ventures = Array.from(
+    new Map(members.flatMap((item) => (item.ventures?.length ? item.ventures : item.venture ? [item.venture] : []).map(v => [v.id, v] as const))).values(),
   ).sort((left, right) => left.name.localeCompare(right.name));
   const peopleIds = selectedPeopleIds ?? members.map((item) => item.id);
   const filteredMembers = members.filter(
     (item) =>
       peopleIds.includes(item.id) &&
-      (!departmentId || item.department.id === departmentId),
+      (!ventureId || (item.ventures?.some(v => v.id === ventureId) || item.venture?.id === ventureId)),
   );
   const visibleBlockCount = filteredMembers.reduce(
     (total, item) => total + (item.schedule?.blocks.length ?? 0),
@@ -957,16 +954,16 @@ export function SchedulePage() {
               </details>
 
               <label className="schedule-filter-field">
-                <span>Department</span>
+                <span>Venture</span>
                 <select
-                  aria-label="Department"
-                  value={departmentId}
-                  onChange={(event) => setDepartmentId(event.target.value)}
+                  aria-label="Venture"
+                  value={ventureId}
+                  onChange={(event) => setVentureId(event.target.value)}
                 >
-                  <option value="">All departments</option>
-                  {departments.map((department) => (
-                    <option key={department.id} value={department.id}>
-                      {department.name}
+                  <option value="">All ventures</option>
+                  {ventures.map((venture) => (
+                    <option key={venture.id} value={venture.id}>
+                      {venture.name}
                     </option>
                   ))}
                 </select>
@@ -1088,6 +1085,22 @@ export function SchedulePage() {
                         formatMinutes(clockTimeToMinutes(selectedBlock.endTime) - clockTimeToMinutes(selectedBlock.startTime))
                       : 'Select one of your schedule blocks.'}
                   </strong>
+                  {selectedBlock && selectedBlockIndex !== null && (
+                    <div className="schedule-block-assignment">
+                      <label>Venture for this block
+                        <select value={selectedBlock.ventureId ?? ''} onChange={event => { form.setValue(`blocks.${selectedBlockIndex}.ventureId`, event.target.value || null, {shouldDirty:true}); form.setValue(`blocks.${selectedBlockIndex}.roleName`, null, {shouldDirty:true}); }}>
+                          <option value="">Unassigned</option>
+                          {ownMember?.ventures?.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}
+                        </select>
+                      </label>
+                      {selectedBlock.ventureId && <label>Work role (optional)
+                        <select value={selectedBlock.roleName ?? ''} onChange={event => form.setValue(`blocks.${selectedBlockIndex}.roleName`,event.target.value || null,{shouldDirty:true})}>
+                          <option value="">Unassigned role</option>
+                          {ownMember?.ventures?.find(v=>v.id===selectedBlock.ventureId)?.roles?.map(role=><option key={role} value={role}>{role}</option>)}
+                        </select>
+                      </label>}
+                    </div>
+                  )}
                   <p>{selectedBlock ? 'Adjust the selected block or drag it in the calendar.' : 'Choose your own block below to adjust its time.'}</p>
                 </div>
                 <div className="schedule-selected-actions" aria-label="Adjust selected schedule block">

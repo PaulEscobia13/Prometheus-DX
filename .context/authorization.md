@@ -246,3 +246,36 @@ The following are explicitly not global overrides:
 Every protected mutation must validate its required relationship on the backend at request time.
 
 If a future feature needs a permission not represented here, update the canonical authorization model before shipping the mutation.
+
+
+## Post-release venture replacement decision (15 November 2026)
+
+The approved venture foundation replaces Departments in application terminology and workflows.
+Existing Department database rows and relationship IDs are preserved using mapped physical names for migration safety.
+Members may have zero or many explicit VentureMembership records, with several operational roles per venture.
+The optional primary venture is a grouping preference and does not grant permissions.
+Workspace Administrators retain structural Registry administration, while explicitly granted venture managers may manage their assigned venture.
+Operational titles and founder designation do not grant financial, equity, Project Lead, or project editing authority.
+Existing project visibility and workflow permissions remain unchanged.
+Projects and Outcomes retain their existing grouping links, now exposed as ventures; no mandatory venture assignment is introduced.
+Implementation evidence and pending verification live in .docs/phases/post-release-01-ventures.md.
+
+
+## Feature A navigation and policies (19 November 2026)
+
+Ventures is a primary navigation destination at `/ventures`. Each venture has a separate overview at `/ventures/:ventureId`.
+Registry is available from the sidebar account menu and remains Administrator-only for workspace identities, invitations, and membership administration.
+Admins manage venture settings, membership, and operating roles. Employees can view ventures where they have active membership.
+Admins edit equity, contribution, and financial policy notes. Financial policy notes are Admin-only.
+
+## Phase 2 access
+
+Admins configure effective-dated GHRR rates.
+Employees can view their own compensation rate history within ventures they belong to.
+Only an assigned active reviewer may review a coworker's verification.
+The contributor can revise personal work with a reason, preserving and superseding the old verification.
+Workspace administration and operational titles do not enable self-approval.
+
+## Financial access (Phase 3)
+
+Workspace admins see financial accounts and post company wallet movements. Active founders see financial records only for their own ventures and may record their own personal-expense claims. Other employees have no financial account access. Operational job titles grant no finance authority. A claim captures the other active founder reviewers at submission; one captured reviewer who is still active may approve or reject, never the claimant. Archived accounts are readable but not writable. Admins reverse mistaken financial records; compensating ledger entries and audit reasons preserve history. Full reimbursements remove the related cash credit recognition; no loan-to-equity or historical-before-admission recognition is assumed.

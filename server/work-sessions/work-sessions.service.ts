@@ -1,3 +1,6 @@
+import { WorkContributionsService } from './work-contributions.service';
+import type { z } from 'zod';
+import type { TimeInInput } from '../../shared/contracts/work-contribution';
 import {
   BadRequestException,
   ConflictException,
@@ -24,7 +27,11 @@ import { PrismaService } from '../database/prisma.service';
 
 @Injectable()
 export class WorkSessionsService {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(WorkContributionsService)
+    private readonly contributions: WorkContributionsService,
+  ) {}
 
   async getCurrent(member: Member): Promise<CurrentWorkSessionResponse> {
     const now = new Date();
@@ -40,7 +47,10 @@ export class WorkSessionsService {
     };
   }
 
-  async timeIn(member: Member): Promise<CurrentWorkSessionResponse> {
+  async timeIn(
+    member: Member,
+    input: z.infer<typeof TimeInInput>,
+  ): Promise<CurrentWorkSessionResponse> {
     const now = new Date();
     await this.refreshStaleSessions(now, member.id);
     const unresolved = await this.prisma.workSession.findFirst({
@@ -55,8 +65,35 @@ export class WorkSessionsService {
     }
 
     try {
-      const session = await this.prisma.workSession.create({
-        data: { memberId: member.id, timeIn: now, status: 'OPEN' },
+      if (!input.acknowledgeReviews)
+        throw new BadRequestException(
+          'Review or acknowledge pending coworker verification first.',
+        );
+      const session = await this.prisma.$transaction(async (db) => {
+        await this.contributions.lock(db);
+        await this.contributions.validateStart(
+          db,
+          member,
+          input.ventureId,
+          input.projectId,
+        );
+        const rate = await this.contributions.selectRate(db, input.ventureId, member.id, now, input.ghrrRateId, true);
+        return db.workSession.create({
+          data: {
+            memberId: member.id,
+            timeIn: now,
+            status: 'OPEN',
+            ventureId: input.ventureId,
+            projectId: input.projectId,
+            ghrrRateId: rate?.id ?? null,
+            verificationContext: await this.contributions.verificationContext(
+              db,
+              input.ventureId,
+              member.id,
+              now,
+            ),
+          },
+        });
       });
       return {
         timezone: WORKSPACE_TIMEZONE,
@@ -74,7 +111,10 @@ export class WorkSessionsService {
     }
   }
 
-  async timeOut(member: Member, input: TimeOutWorkSessionRequest): Promise<CurrentWorkSessionResponse> {
+  async timeOut(
+    member: Member,
+    input: TimeOutWorkSessionRequest,
+  ): Promise<CurrentWorkSessionResponse> {
     const now = new Date();
     await this.refreshStaleSessions(now, member.id);
     const session = await this.prisma.workSession.findFirst({
@@ -93,6 +133,7 @@ export class WorkSessionsService {
     }
 
     const completed = await this.prisma.$transaction(async (database) => {
+      await this.contributions.lock(database);
       const update = await database.workSession.updateMany({
         where: {
           id: session.id,
@@ -100,16 +141,22 @@ export class WorkSessionsService {
           status: 'OPEN',
           timeOut: null,
         },
-        data: { status: 'COMPLETED', timeOut: now, summary: input.summary.trim() },
+        data: {
+          status: 'COMPLETED',
+          timeOut: now,
+          summary: input.summary.trim(),
+        },
       });
       if (update.count !== 1) {
         throw new ConflictException(
           'The active work session was already changed. Refresh and try again.',
         );
       }
-      return database.workSession.findUniqueOrThrow({
+      const finished = await database.workSession.findUniqueOrThrow({
         where: { id: session.id },
       });
+      await this.contributions.createVerification(database, finished);
+      return finished;
     });
 
     return {
@@ -158,7 +205,19 @@ export class WorkSessionsService {
       },
       orderBy: [{ timeIn: 'desc' }, { id: 'desc' }],
     });
-    const mapped = sessions.map((session) => this.toSession(session, now));
+    const verifications = await this.prisma.workVerification.findMany({
+      where: {
+        sessionId: { in: sessions.map((session) => session.id) },
+        status: { not: 'SUPERSEDED' },
+      },
+      select: { sessionId: true, status: true },
+    });
+    const mapped = sessions.map((session) => ({
+      ...this.toSession(session, now),
+      verificationStatus:
+        verifications.find((entry) => entry.sessionId === session.id)?.status ??
+        null,
+    }));
     const totalDurationSeconds = sessions.reduce((total, session) => {
       const effectiveEnd =
         session.timeOut ?? (session.status === 'OPEN' ? now : session.timeIn);
@@ -199,6 +258,10 @@ export class WorkSessionsService {
       );
     }
 
+    if (existing.ventureId && !input.summary && !existing.summary)
+      throw new BadRequestException(
+        'A work summary is required for the corrected shift.',
+      );
     const newTimeIn = new Date(input.newTimeIn);
     const newTimeOut = new Date(input.newTimeOut);
     const now = new Date();
@@ -212,6 +275,19 @@ export class WorkSessionsService {
     }
 
     return this.prisma.$transaction(async (database) => {
+      await this.contributions.lock(database);
+      const overlap = await database.workSession.findFirst({
+        where: {
+          memberId: member.id,
+          id: { not: existing.id },
+          timeIn: { lt: newTimeOut },
+          OR: [{ timeOut: null }, { timeOut: { gt: newTimeIn } }],
+        },
+      });
+      if (overlap)
+        throw new ConflictException(
+          'Corrected times overlap another work session.',
+        );
       const update = await database.workSession.updateMany({
         where: {
           id: existing.id,
@@ -219,7 +295,12 @@ export class WorkSessionsService {
           status: 'NEEDS_CORRECTION',
           timeOut: null,
         },
-        data: { timeIn: newTimeIn, timeOut: newTimeOut, status: 'COMPLETED' },
+        data: {
+          timeIn: newTimeIn,
+          timeOut: newTimeOut,
+          status: 'COMPLETED',
+          summary: input.summary ?? existing.summary,
+        },
       });
       if (update.count !== 1) {
         throw new ConflictException(
@@ -240,6 +321,7 @@ export class WorkSessionsService {
       const session = await database.workSession.findUniqueOrThrow({
         where: { id: existing.id },
       });
+      await this.contributions.createVerification(database, session);
       return {
         session: this.toSession(session, now),
         correction: {
@@ -257,6 +339,16 @@ export class WorkSessionsService {
     });
   }
 
+  async continueSession(member: Member) {
+    const result = await this.prisma.workSession.updateMany({
+      where: { memberId: member.id, timeOut: null, status: 'NEEDS_CORRECTION' },
+      data: { status: 'OPEN', continuedAt: new Date() },
+    });
+    if (!result.count)
+      throw new ConflictException('No long-running session to continue.');
+    return this.getCurrent(member);
+  }
+
   async refreshStaleSessions(
     now = new Date(),
     memberId?: string,
@@ -270,6 +362,7 @@ export class WorkSessionsService {
         status: 'OPEN',
         timeOut: null,
         timeIn: { lt: threshold },
+        OR: [{ continuedAt: null }, { continuedAt: { lt: threshold } }],
       },
       data: { status: 'NEEDS_CORRECTION' },
     });
@@ -285,6 +378,8 @@ export class WorkSessionsService {
       timeOut: session.timeOut?.toISOString() ?? null,
       status: session.status,
       summary: session.summary,
+      ventureId: session.ventureId,
+      projectId: session.projectId,
       durationSeconds: durationSeconds(session.timeIn, effectiveEnd),
       createdAt: session.createdAt.toISOString(),
       updatedAt: session.updatedAt.toISOString(),

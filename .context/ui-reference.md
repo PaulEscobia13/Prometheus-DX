@@ -184,3 +184,17 @@ For substantial user-facing work:
 9. Treat unexplained visual differences from Figma as defects or unresolved product conflicts.
 
 The objective is to implement the approved Prometheus Figma interface as a real, secure, persistent application rather than to preserve an older prototype layout.
+
+
+## Feature A navigation and policies (19 November 2026)
+
+Ventures is a primary navigation destination at `/ventures`. Each venture has a separate overview at `/ventures/:ventureId`.
+Registry is available from the sidebar account menu and remains Administrator-only for workspace identities, invitations, and membership administration.
+Admins manage venture settings, membership, and operating roles. Employees can view ventures where they have active membership.
+Admins edit equity, contribution, and financial policy notes. Financial policy notes are Admin-only.
+
+## Readable workspace typography (20 November 2026)
+
+The user's Windows screenshots and explicit readability request supersede the previous miniature type sizing. Shared rem-based sizes now provide 13px small text, 14px body text and 16px form controls at the default browser setting. Workspace labels use the body sans-serif family rather than tiny monospace text; editorial heading fonts remain. Feature CSS uses the shared sizes, with proportional line spacing. Team cards allow larger text and wrap, and Reports panels grow with content. Portal form controls retain the readable size despite feature styles and uppercase parent labels.
+
+A focused Chromium check passed at 1920px and 390px: Team and Reports visible text was at least 13px, venture dialog fields were 16px, and pages/dialogs fit the viewport width. Screenshots were inspected. This check used the user's supplied screenshots and the existing app; no live Figma inspection was claimed.

@@ -26,6 +26,8 @@ export const ClockTimeSchema = z
 
 export const ScheduleBlockInputSchema = z.object({
   weekday: WeekdaySchema,
+  ventureId: z.string().uuid().nullable().optional(),
+  roleName: z.string().trim().max(80).nullable().optional(),
   startTime: ClockTimeSchema,
   endTime: z.union([ClockTimeSchema, z.literal('24:00')]),
 });
@@ -133,11 +135,23 @@ export const TeamScheduleMemberSchema = z.object({
   id: z.string().uuid(),
   fullName: z.string(),
   position: z.string().nullable(),
-  department: z.object({
-    id: z.string().uuid(),
-    name: z.string(),
-    shortLabel: z.string(),
-  }),
+  ventures: z
+    .array(
+      z.object({
+        id: z.string().uuid(),
+        name: z.string(),
+        shortLabel: z.string(),
+        roles: z.array(z.string()).optional(),
+      }),
+    )
+    .optional(),
+  venture: z
+    .object({
+      id: z.string().uuid(),
+      name: z.string(),
+      shortLabel: z.string(),
+    })
+    .nullable(),
   schedule: MemberScheduleSchema.nullable(),
 });
 

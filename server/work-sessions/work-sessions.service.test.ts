@@ -1,9 +1,24 @@
+import type { WorkContributionsService } from './work-contributions.service';
 import { ConflictException, ForbiddenException } from '@nestjs/common';
 import type { Member, WorkSession } from '@prisma/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PrismaService } from '../database/prisma.service';
 import { WorkSessionsService } from './work-sessions.service';
 
+const contributions = {
+  selectRate: vi.fn().mockResolvedValue(null),
+  lock: vi.fn(),
+  validateStart: vi.fn(),
+  createVerification: vi.fn(),
+  verificationContext: vi
+    .fn()
+    .mockResolvedValue({ founder: false, reviewers: [] }),
+} as unknown as WorkContributionsService;
+const startInput = {
+  ventureId: '33333333-3333-4333-8333-333333333333',
+  projectId: null,
+  acknowledgeReviews: true,
+};
 const currentMember = { id: '11111111-1111-4111-8111-111111111111' } as Member;
 
 const session = (overrides: Partial<WorkSession> = {}): WorkSession => ({
@@ -11,6 +26,11 @@ const session = (overrides: Partial<WorkSession> = {}): WorkSession => ({
   memberId: currentMember.id,
   timeIn: new Date('2026-09-18T00:00:00.000Z'),
   timeOut: null,
+  ventureId: null,
+  projectId: null,
+  continuedAt: null,
+  verificationContext: null,
+  ghrrRateId: null,
   status: 'OPEN',
   summary: null,
   lastActivityAt: null,
@@ -30,6 +50,7 @@ describe('WorkSessionsService', () => {
 
   it('denies Time In while an unresolved session exists', async () => {
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
         findFirst: vi.fn().mockResolvedValue(session()),
@@ -37,7 +58,10 @@ describe('WorkSessionsService', () => {
     } as unknown as PrismaService;
 
     await expect(
-      new WorkSessionsService(prisma).timeIn(currentMember),
+      new WorkSessionsService(prisma, contributions).timeIn(
+        currentMember,
+        startInput,
+      ),
     ).rejects.toBeInstanceOf(ConflictException);
   });
 
@@ -46,20 +70,29 @@ describe('WorkSessionsService', () => {
     // would fail this test rather than quietly blocking unscheduled work.
     const create = vi.fn().mockResolvedValue(session());
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
         findFirst: vi.fn().mockResolvedValue(null),
         create,
       },
+      $transaction: vi.fn((callback) => callback({ workSession: { create } })),
     } as unknown as PrismaService;
 
-    const result = await new WorkSessionsService(prisma).timeIn(currentMember);
+    const result = await new WorkSessionsService(prisma, contributions).timeIn(
+      currentMember,
+      startInput,
+    );
 
     expect(create).toHaveBeenCalledWith({
       data: {
         memberId: currentMember.id,
         timeIn: new Date('2026-09-18T04:00:00.000Z'),
         status: 'OPEN',
+        ventureId: startInput.ventureId,
+        projectId: null,
+        ghrrRateId: null,
+        verificationContext: { founder: false, reviewers: [] },
       },
     });
     expect(result.session).not.toBeNull();
@@ -77,6 +110,7 @@ describe('WorkSessionsService', () => {
       },
     };
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
         findFirst: vi.fn().mockResolvedValue(session()),
@@ -84,7 +118,10 @@ describe('WorkSessionsService', () => {
       $transaction: vi.fn((callback) => callback(database)),
     } as unknown as PrismaService;
 
-    const result = await new WorkSessionsService(prisma).timeOut(currentMember, { summary: 'Finished the sprint review.' });
+    const result = await new WorkSessionsService(prisma, contributions).timeOut(
+      currentMember,
+      { summary: 'Finished the sprint review.' },
+    );
 
     expect(database.workSession.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -97,15 +134,22 @@ describe('WorkSessionsService', () => {
     );
     expect(result.session?.durationSeconds).toBe(14_400);
     expect(database.workSession.updateMany).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ summary: 'Finished the sprint review.' }) }),
+      expect.objectContaining({
+        data: expect.objectContaining({
+          summary: 'Finished the sprint review.',
+        }),
+      }),
     );
   });
 
   it('marks stale open sessions for correction without closing them', async () => {
     const updateMany = vi.fn().mockResolvedValue({ count: 1 });
-    const prisma = { workSession: { updateMany } } as unknown as PrismaService;
+    const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
+      workSession: { updateMany },
+    } as unknown as PrismaService;
 
-    await new WorkSessionsService(prisma).refreshStaleSessions(
+    await new WorkSessionsService(prisma, contributions).refreshStaleSessions(
       new Date('2026-09-18T20:00:00.000Z'),
       currentMember.id,
     );
@@ -116,6 +160,10 @@ describe('WorkSessionsService', () => {
         status: 'OPEN',
         timeOut: null,
         timeIn: { lt: new Date('2026-09-18T04:00:00.000Z') },
+        OR: [
+          { continuedAt: null },
+          { continuedAt: { lt: new Date('2026-09-18T04:00:00.000Z') } },
+        ],
       },
       data: { status: 'NEEDS_CORRECTION' },
     });
@@ -123,6 +171,7 @@ describe('WorkSessionsService', () => {
 
   it('denies correction of another member session regardless of role', async () => {
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         findUnique: vi
           .fn()
@@ -133,7 +182,7 @@ describe('WorkSessionsService', () => {
     } as unknown as PrismaService;
 
     await expect(
-      new WorkSessionsService(prisma).correct(
+      new WorkSessionsService(prisma, contributions).correct(
         { ...currentMember, workspaceRole: 'ADMINISTRATOR' },
         session().id,
         {
@@ -145,42 +194,55 @@ describe('WorkSessionsService', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
-  it('shares an active teammate\'s persisted weekly sessions with another member', async () => {
+  it("shares an active teammate's persisted weekly sessions with another member", async () => {
     const teammateId = '33333333-3333-4333-8333-333333333333';
     const findFirst = vi.fn().mockResolvedValue({ id: teammateId });
-    const findMany = vi.fn().mockResolvedValue([session({
-      memberId: teammateId,
-      status: 'COMPLETED',
-      timeOut: new Date('2026-09-18T02:00:00.000Z'),
-    })]);
+    const findMany = vi.fn().mockResolvedValue([
+      session({
+        memberId: teammateId,
+        status: 'COMPLETED',
+        timeOut: new Date('2026-09-18T02:00:00.000Z'),
+      }),
+    ]);
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       member: { findFirst },
-      workSession: { updateMany: vi.fn().mockResolvedValue({ count: 0 }), findMany },
+      workSession: {
+        updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+        findMany,
+      },
     } as unknown as PrismaService;
 
-    const result = await new WorkSessionsService(prisma).getMemberHistory(
-      currentMember, teammateId, '2026-09-18',
-    );
+    const result = await new WorkSessionsService(
+      prisma,
+      contributions,
+    ).getMemberHistory(currentMember, teammateId, '2026-09-18');
     expect(findFirst).toHaveBeenCalledWith({
       where: { id: teammateId, status: 'ACTIVE' },
       select: { id: true },
     });
-    expect(findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: expect.objectContaining({ memberId: teammateId }),
-    }));
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ memberId: teammateId }),
+      }),
+    );
     expect(result.totalDurationSeconds).toBe(7200);
     expect(result.sessions[0].memberId).toBe(teammateId);
   });
 
-  it('does not share a deactivated or unknown teammate\'s detailed history', async () => {
+  it("does not share a deactivated or unknown teammate's detailed history", async () => {
     const findMany = vi.fn();
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       member: { findFirst: vi.fn().mockResolvedValue(null) },
       workSession: { findMany },
     } as unknown as PrismaService;
-    await expect(new WorkSessionsService(prisma).getMemberHistory(
-      currentMember, '33333333-3333-4333-8333-333333333333',
-    )).rejects.toThrow('Active member not found.');
+    await expect(
+      new WorkSessionsService(prisma, contributions).getMemberHistory(
+        currentMember,
+        '33333333-3333-4333-8333-333333333333',
+      ),
+    ).rejects.toThrow('Active member not found.');
     expect(findMany).not.toHaveBeenCalled();
   });
 
@@ -192,16 +254,17 @@ describe('WorkSessionsService', () => {
     });
     const findMany = vi.fn().mockResolvedValue([crossing]);
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
         findMany,
       },
     } as unknown as PrismaService;
 
-    const result = await new WorkSessionsService(prisma).getHistory(
-      currentMember,
-      '2026-09-28',
-    );
+    const result = await new WorkSessionsService(
+      prisma,
+      contributions,
+    ).getHistory(currentMember, '2026-09-28');
 
     expect(findMany).toHaveBeenCalledWith({
       where: {
@@ -221,6 +284,7 @@ describe('WorkSessionsService', () => {
 
   it('keeps multiple weekly sessions separate and totals exact duration', async () => {
     const prisma = {
+      workVerification: { findMany: vi.fn().mockResolvedValue([]) },
       workSession: {
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
         findMany: vi.fn().mockResolvedValue([
@@ -238,10 +302,10 @@ describe('WorkSessionsService', () => {
       },
     } as unknown as PrismaService;
 
-    const result = await new WorkSessionsService(prisma).getHistory(
-      currentMember,
-      '2026-09-18',
-    );
+    const result = await new WorkSessionsService(
+      prisma,
+      contributions,
+    ).getHistory(currentMember, '2026-09-18');
 
     expect(result.sessions).toHaveLength(2);
     expect(result.totalDurationSeconds).toBe(12_600);

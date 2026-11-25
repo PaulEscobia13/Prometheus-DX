@@ -312,6 +312,7 @@ export function ShiftsComparison({
                             {formatManilaDateTime(session.timeIn)}
                             {' · '}
                             {sessionSummary(session)}
+                            {session.verificationStatus && <small> · Verification: {session.verificationStatus.toLowerCase()}</small>}
                           </p>
                         ))
                       ) : (

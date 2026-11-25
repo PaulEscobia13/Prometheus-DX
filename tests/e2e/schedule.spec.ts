@@ -16,6 +16,7 @@ type OriginalSchedule = {
 
 let currentMemberId = '';
 let fixtureMemberId = '';
+let workVentureId = '';
 let originalSchedule: OriginalSchedule = null;
 let originalUnresolvedSession: WorkSession | null = null;
 let currentMemberName = '';
@@ -34,6 +35,19 @@ test.beforeAll(async () => {
   if (!member) throw new Error('E2E member record was not found.');
   currentMemberId = member.id;
   currentMemberName = member.fullName;
+  const workVenture = await prisma.venture.create({
+    data: { name: 'Schedule work fixture ' + Date.now(), shortLabel: 'SW' },
+  });
+  workVentureId = workVenture.id;
+  await prisma.ventureMembership.create({
+    data: {
+      ventureId: workVentureId,
+      memberId: member.id,
+      founder: false,
+      roles: [],
+      permissions: [],
+    },
+  });
   originalSchedule = member.schedule
     ? {
         targetWeeklyMinutes: member.schedule.targetWeeklyMinutes,
@@ -58,7 +72,7 @@ test.beforeAll(async () => {
     data: {
       email: `schedule-e2e-${Date.now()}@prometheus.test`,
       fullName: 'Schedule Teammate',
-      departmentId: member.departmentId,
+      ventureId: member.ventureId,
       position: 'Schedule Visibility Fixture',
       status: 'ACTIVE',
       schedule: {
@@ -86,6 +100,12 @@ test.afterAll(async () => {
     await prisma.workSession.deleteMany({
       where: { id: { in: createdWorkSessionIds } },
     });
+  }
+  if (workVentureId) {
+    await prisma.ventureMembership.deleteMany({
+      where: { ventureId: workVentureId },
+    });
+    await prisma.venture.delete({ where: { id: workVentureId } });
   }
   if (originalUnresolvedSession) {
     await prisma.workSession.create({
@@ -258,6 +278,12 @@ test('planned Schedule flows through persisted Time In, Team Working Now, Time O
   await signIn(page);
   const attendance = page.getByLabel('Time attendance');
   await attendance.getByRole('button', { name: /Time In/ }).click();
+  const deferReviews = page.getByRole('button', {
+    name: 'Continue to venture selection / defer remaining reviews',
+  });
+  await expect(page.getByLabel('Work venture').or(deferReviews)).toBeVisible();
+  if (await deferReviews.isVisible()) await deferReviews.click();
+  await page.locator(`[data-venture-id="${workVentureId}"]`).click();
   await expect(
     attendance.getByRole('button', { name: /Time Out/ }),
   ).toBeVisible();

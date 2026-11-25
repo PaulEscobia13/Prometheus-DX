@@ -34,6 +34,13 @@ export function NavIcon({ name }: { name: NavigationItem['icon'] }) {
         <path d="M15.5 14.2a4.4 4.4 0 0 1 5 4.3V20" />
       </>
     ),
+    wallet: (
+      <>
+        <path d="M4 6V5a2 2 0 0 1 2-2h12v4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V7H5" />
+        <path d="M20 11h-5v6h5" />
+        <circle cx="16.5" cy="14" r=".5" />
+      </>
+    ),
     reports: (
       <>
         <path d="M5 20V10h4v10M10.5 20V4h4v16M16 20v-7h4v7" />

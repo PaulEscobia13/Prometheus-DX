@@ -427,3 +427,31 @@ Current formula ownership is concentrated in:
 - WorkSession and Team services/contracts for scheduled and actual time
 
 Changes to those formulas should update this document in the same change.
+
+
+## Venture grouping amendment
+
+Department grouping is now presented as Ventures.
+Member capacity and Schedule filters include all active venture memberships, with the optional primary venture retained as a compatibility grouping preference.
+A member is counted once within a filtered view even when assigned to several ventures.
+Unfiltered capacity totals count each workspace member once.
+These are member attendance/capacity totals, not venture-attributed billable or equity-eligible hours.
+Do not sum overlapping venture filters to claim a workspace total.
+Work attribution remains a later feature.
+VisiWork focus continues to represent the current working room rather than equity participation.
+
+## Phase 2 contribution formulas
+
+GHRR = ((Monthly market compensation − Monthly actual compensation) × 12 × Multiplier) ÷ Annual hours.
+Defaults are multiplier 2 and annual hours 2,000.
+The applicable rate is the latest effective rate at Time In.
+Time credits = completed duration in seconds ÷ 3,600 × captured GHRR.
+Rates and credits use PostgreSQL Decimal with eight decimal places for the credit amount.
+No daily eight-hour or weekly 40-hour eligibility limit applies.
+An aged open timer requires explicit continued-work acknowledgement or correction and retains its full recorded duration.
+Only approved, non-reversed TimeContribution records count as approved time credits.
+These credits are available for the later equity calculation phase.
+
+## Phase 3 accounting formulas
+
+Per-venture wallet balance = sum of all FinancialTransaction.walletDelta, including compensating reversal entries. Inflows sum positive deltas; outflows sum absolute negative deltas. Personal expenses have zero wallet effect. Approved cash credits = sum of signed CashContribution.credits. Qualifying personal expense awards amount ×4 once. Full reimbursement posts the negative award; reversing a credited record posts the opposite credit entry. Pending and rejected claims contribute zero. These totals do not calculate ownership percentages until Phase 4.

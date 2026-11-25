@@ -5,7 +5,7 @@
 .registry-member-name-field > label {
   color: #665b55;
   font:
-    760 8px/1 var(--workspace-font-label);
+    760 var(--type-small)/1 var(--workspace-font-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -87,13 +87,13 @@
 }
 
 .registry-member-name-option-copy strong {
-  font-size: 10px;
+  font-size: var(--type-small);
 }
 
 .registry-member-name-option-copy small {
   margin-top: 3px;
   color: #94877f;
-  font-size: 7px;
+  font-size: var(--type-small);
 }
 
 .registry-member-name-option em {
@@ -103,7 +103,7 @@
   background: rgba(108, 91, 78, 0.08);
   color: #74655b;
   font:
-    720 5.5px/1 var(--workspace-font-label);
+    720 var(--type-small)/1 var(--workspace-font-label);
   font-style: normal;
   white-space: nowrap;
 }
@@ -112,7 +112,7 @@
   margin: 0;
   padding: 10px;
   color: #94877f;
-  font-size: 8px;
+  font-size: var(--type-small);
   line-height: 1.4;
 }
 

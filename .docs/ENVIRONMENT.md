@@ -190,3 +190,7 @@ When running several worktrees:
 - verify each worktree's `.env` rather than assuming it matches another checkout.
 - regenerate Prisma Client after dependency/schema changes.
 - apply committed migrations before testing schema-dependent features.
+
+## Phase 3 — private financial receipts
+
+Use the existing server-only SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Never expose the service key through VITE variables. Supabase Storage must be enabled and running, including storage-api in isolated local stacks. The API creates financial-receipts on first upload as a private bucket with PDF, PNG and JPEG only, maximum 5 MB. A pre-existing public bucket is rejected. No anonymous/authenticated browser bucket policy is needed: NestJS checks venture access and returns signed 60-second downloads. Upload failure prevents the financial transaction from being saved. Uploaded but unsubmitted receipts remain private; periodic orphan cleanup is a future operational task.

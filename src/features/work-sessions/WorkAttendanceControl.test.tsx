@@ -7,9 +7,13 @@ import { WorkAttendanceControl } from './WorkAttendanceControl';
 const mocks = vi.hoisted(() => ({ apiFetch: vi.fn() }));
 
 vi.mock('../auth/auth-context', () => ({
-  useAuth: () => ({ session: { access_token: 'fake-token' } }),
+  useAuth: () => ({ member: { id: '11111111-1111-4111-8111-111111111111' }, session: { access_token: 'fake-token' } }),
 }));
 
+vi.mock('./WorkSessionWorkflow', () => ({
+  WorkSessionWorkflow: ({ startRequested, onStart }: { startRequested: boolean; onStart: (ventureId: string, projectId: string | null) => void }) =>
+    startRequested ? <button onClick={() => onStart('33333333-3333-4333-8333-333333333333', null)}>Start Time In</button> : null,
+}));
 vi.mock('../../lib/api', () => ({ apiFetch: mocks.apiFetch }));
 
 const activeResponse = {
@@ -51,6 +55,7 @@ describe('WorkAttendanceControl', () => {
   beforeEach(() => {
     mocks.apiFetch.mockReset();
     mocks.apiFetch.mockImplementation((path: string) => {
+      if (path === '/work-sessions/start-options') return Promise.resolve({ ventures: [], projects: [] });
       if (path === '/team') return Promise.resolve({
         timezone: 'Asia/Manila',
         asOf: '2026-09-18T04:00:00.000Z',
@@ -90,6 +95,7 @@ describe('WorkAttendanceControl', () => {
     let resolveTimeOut: (value: typeof activeResponse) => void = () =>
       undefined;
     mocks.apiFetch.mockImplementation((path: string) => {
+      if (path === '/work-sessions/start-options') return Promise.resolve({ ventures: [], projects: [] });
       if (path === '/team') return Promise.resolve(emptyTeamResponse);
       if (!path) return Promise.resolve(activeResponse);
       if (path === '/work-sessions/current')
@@ -125,6 +131,7 @@ describe('WorkAttendanceControl', () => {
   it('times in from the no-active-session state', async () => {
     const user = userEvent.setup();
     mocks.apiFetch.mockImplementation((path: string) => {
+      if (path === '/work-sessions/start-options') return Promise.resolve({ ventures: [], projects: [] });
       if (path === '/team') return Promise.resolve(emptyTeamResponse);
       if (!path) return Promise.resolve(activeResponse);
       if (path === '/work-sessions/current') {
@@ -137,6 +144,7 @@ describe('WorkAttendanceControl', () => {
     renderControl();
 
     await user.click(await screen.findByRole('button', { name: /Time In/ }));
+    await user.click(await screen.findByRole('button', { name: 'Start Time In' }));
     await waitFor(() =>
       expect(mocks.apiFetch).toHaveBeenCalledWith(
         '/work-sessions/time-in',
@@ -168,6 +176,7 @@ describe('WorkAttendanceControl', () => {
   it('opens the live working-member list when the avatar group is tapped', async () => {
     const user = userEvent.setup();
     mocks.apiFetch.mockImplementation((path: string) => {
+      if (path === '/work-sessions/start-options') return Promise.resolve({ ventures: [], projects: [] });
       if (path === '/team') return Promise.resolve({
         timezone: 'Asia/Manila',
         asOf: '2026-09-18T04:00:00.000Z',
@@ -180,8 +189,8 @@ describe('WorkAttendanceControl', () => {
             fullName: 'Rex Oliver',
             position: 'Developer',
             profileImagePath: null,
-            department: { id: '22222222-2222-4222-8222-222222222222', name: 'Research', shortLabel: 'R&D' },
-            visiworkDepartmentId: null,
+            venture: { id: '22222222-2222-4222-8222-222222222222', name: 'Research', shortLabel: 'R&D' },
+            visiworkVentureId: null,
             workingNow: true,
             scheduledMinutes: 0,
             actualWorkedSeconds: 300,
@@ -192,8 +201,8 @@ describe('WorkAttendanceControl', () => {
             fullName: 'Other Member',
             position: null,
             profileImagePath: null,
-            department: { id: '22222222-2222-4222-8222-222222222222', name: 'Research', shortLabel: 'R&D' },
-            visiworkDepartmentId: null,
+            venture: { id: '22222222-2222-4222-8222-222222222222', name: 'Research', shortLabel: 'R&D' },
+            visiworkVentureId: null,
             workingNow: false,
             scheduledMinutes: 0,
             actualWorkedSeconds: 0,

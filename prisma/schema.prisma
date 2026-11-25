@@ -65,6 +65,8 @@ enum NotificationType {
   DEPENDENCY_UNLOCKED
   VISIWORK_MENTION
   PROJECT_CHAT_MENTION
+  WORK_VERIFICATION
+  FINANCIAL_REVIEW
 }
 
 enum Weekday {
@@ -83,17 +85,29 @@ enum WorkSessionStatus {
   NEEDS_CORRECTION
 }
 
-model Department {
+model Venture {
   id               String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name             String
   shortLabel       String              @map("short_label") @db.VarChar(12)
   description      String?
   createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
-  members          Member[]            @relation("PrimaryDepartment")
-  visiworkMembers  Member[]            @relation("VisiWorkDepartment")
-  projects         ProjectDepartment[]
-  outcomes         OutcomeDepartment[]
+  members          Member[]            @relation("PrimaryVenture")
+  status           VentureStatus       @default(ACTIVE)
+  parentId         String?             @map("parent_id") @db.Uuid
+  parent           Venture?            @relation("VentureHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children         Venture[]           @relation("VentureHierarchy")
+  equityState        Json? @map("equity_state")
+  equityPolicy       String @default("") @map("equity_policy")
+  contributionPolicy String @default("") @map("contribution_policy")
+  financialPolicy    String @default("") @map("financial_policy")
+  customRoles        String[] @default([]) @map("custom_roles")
+  scheduleBlocks   ScheduleBlock[]
+  memberships      VentureMembership[]
+  auditEvents      VentureAuditEvent[]
+  visiworkMembers  Member[]            @relation("VisiWorkVenture")
+  projects         ProjectVenture[]
+  outcomes         OutcomeVenture[]
   visiworkMessages VisiWorkMessage[]
 
   @@index([name])
@@ -102,13 +116,15 @@ model Department {
 
 model Member {
   id                          String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ventureMemberships          VentureMembership[]
+  ventureAuditEvents          VentureAuditEvent[]
   authUserId                  String?                      @unique @map("auth_user_id") @db.Uuid
   email                       String
   fullName                    String                       @map("full_name")
-  departmentId                String                       @map("department_id") @db.Uuid
-  department                  Department                   @relation("PrimaryDepartment", fields: [departmentId], references: [id], onDelete: Restrict)
-  visiworkDepartmentId        String?                      @map("visiwork_department_id") @db.Uuid
-  visiworkDepartment          Department?                  @relation("VisiWorkDepartment", fields: [visiworkDepartmentId], references: [id], onDelete: SetNull)
+  ventureId                   String?                      @map("department_id") @db.Uuid
+  venture                     Venture?                     @relation("PrimaryVenture", fields: [ventureId], references: [id], onDelete: Restrict)
+  visiworkVentureId           String?                      @map("visiwork_department_id") @db.Uuid
+  visiworkVenture             Venture?                     @relation("VisiWorkVenture", fields: [visiworkVentureId], references: [id], onDelete: SetNull)
   workspaceRole               WorkspaceRole                @default(MEMBER) @map("workspace_role")
   status                      MemberStatus                 @default(INVITED)
   position                    String?
@@ -160,25 +176,25 @@ model Member {
   pushSubscriptions           PushSubscription[]
   chatPushMutes               ChatPushMute[]
 
-  @@index([departmentId])
-  @@index([visiworkDepartmentId])
+  @@index([ventureId])
+  @@index([visiworkVentureId])
   @@index([status])
   @@map("members")
 }
 
 model VisiWorkMessage {
-  id           String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  departmentId String?                  @map("department_id") @db.Uuid
-  memberId     String                   @map("member_id") @db.Uuid
-  body         String                   @db.VarChar(2000)
-  editedAt     DateTime?                @map("edited_at") @db.Timestamptz(6)
-  deletedAt    DateTime?                @map("deleted_at") @db.Timestamptz(6)
-  createdAt    DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
-  department   Department?              @relation(fields: [departmentId], references: [id], onDelete: Cascade)
-  member       Member                   @relation(fields: [memberId], references: [id], onDelete: Restrict)
-  mentions     VisiWorkMessageMention[]
+  id        String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ventureId String?                  @map("department_id") @db.Uuid
+  memberId  String                   @map("member_id") @db.Uuid
+  body      String                   @db.VarChar(2000)
+  editedAt  DateTime?                @map("edited_at") @db.Timestamptz(6)
+  deletedAt DateTime?                @map("deleted_at") @db.Timestamptz(6)
+  createdAt DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  venture   Venture?                 @relation(fields: [ventureId], references: [id], onDelete: Cascade)
+  member    Member                   @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  mentions  VisiWorkMessageMention[]
 
-  @@index([departmentId, createdAt, id])
+  @@index([ventureId, createdAt, id])
   @@index([createdAt, id])
   @@index([memberId])
   @@map("visiwork_messages")
@@ -266,6 +282,9 @@ model ScheduleBlock {
   weekday    Weekday
   startTime  DateTime       @map("start_time") @db.Time(0)
   endTime    DateTime       @map("end_time") @db.Time(0)
+  ventureId String? @map("venture_id") @db.Uuid
+  roleName String? @map("role_name")
+  venture Venture? @relation(fields: [ventureId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
   schedule   MemberSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
@@ -273,6 +292,50 @@ model ScheduleBlock {
   @@unique([scheduleId, weekday, startTime, endTime])
   @@index([scheduleId, weekday, startTime])
   @@map("schedule_blocks")
+}
+
+model GhrrRate {
+  roleName String @default("General") @map("role_name")
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ventureId String @map("venture_id") @db.Uuid
+  memberId String @map("member_id") @db.Uuid
+  effectiveFrom DateTime @map("effective_from") @db.Timestamptz(6)
+  marketMonthly Decimal @map("market_monthly") @db.Decimal(14, 2)
+  actualMonthly Decimal @map("actual_monthly") @db.Decimal(14, 2)
+  multiplier Decimal @db.Decimal(8, 4)
+  annualHours Decimal @map("annual_hours") @db.Decimal(14,8)
+  hourlyRate Decimal @map("hourly_rate") @db.Decimal(20, 8)
+  createdBy String @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  @@unique([ventureId, memberId, roleName, effectiveFrom])
+  @@map("ghrr_rates")
+}
+
+model WorkVerification {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId String @map("session_id") @db.Uuid
+  ventureId String @map("venture_id") @db.Uuid
+  contributorId String @map("contributor_id") @db.Uuid
+  status String @default("PENDING")
+  review Json
+  rateId String? @map("rate_id") @db.Uuid
+  hourlyRate Decimal? @map("hourly_rate") @db.Decimal(20, 8)
+  seconds Int
+  snapshot Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  @@index([contributorId, createdAt])
+  @@map("work_verifications")
+}
+
+model TimeContribution {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  verificationId String @unique @map("verification_id") @db.Uuid
+  ventureId String @map("venture_id") @db.Uuid
+  memberId String @map("member_id") @db.Uuid
+  credits Decimal @db.Decimal(24, 8)
+  reversedAt DateTime? @map("reversed_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  @@map("time_contributions")
 }
 
 model WorkSession {
@@ -287,6 +350,11 @@ model WorkSession {
   createdAt      DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
   member         Member                  @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  ventureId String? @map("venture_id") @db.Uuid
+  projectId String? @map("project_id") @db.Uuid
+  ghrrRateId String? @map("ghrr_rate_id") @db.Uuid
+  verificationContext Json? @map("verification_context")
+  continuedAt DateTime? @map("continued_at") @db.Timestamptz(6)
   corrections    WorkSessionCorrection[]
 
   @@index([memberId, timeIn])
@@ -326,7 +394,7 @@ model Project {
   updatedAt           DateTime                     @updatedAt @map("updated_at") @db.Timestamptz(6)
   createdByMember     Member                       @relation("ProjectCreatedBy", fields: [createdByMemberId], references: [id], onDelete: Restrict)
   leadMember          Member                       @relation("ProjectLead", fields: [leadMemberId], references: [id], onDelete: Restrict)
-  departments         ProjectDepartment[]
+  ventures            ProjectVenture[]
   statusHistory       ProjectStatusHistory[]
   stages              Stage[]
   members             ProjectMember[]
@@ -345,15 +413,15 @@ model Project {
   @@map("projects")
 }
 
-model ProjectDepartment {
-  projectId    String     @map("project_id") @db.Uuid
-  departmentId String     @map("department_id") @db.Uuid
-  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
-  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+model ProjectVenture {
+  projectId String   @map("project_id") @db.Uuid
+  ventureId String   @map("department_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  venture   Venture  @relation(fields: [ventureId], references: [id], onDelete: Restrict)
 
-  @@id([projectId, departmentId])
-  @@index([departmentId])
+  @@id([projectId, ventureId])
+  @@index([ventureId])
   @@map("project_departments")
 }
 
@@ -433,7 +501,7 @@ model Outcome {
   updatedAt          DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
   stage              Stage                    @relation(fields: [stageId], references: [id], onDelete: Cascade)
   createdByMember    Member                   @relation("OutcomeCreatedBy", fields: [createdByMemberId], references: [id], onDelete: Restrict)
-  departments        OutcomeDepartment[]
+  ventures           OutcomeVenture[]
   acceptanceCriteria AcceptanceCriterion[]
   members            OutcomeMember[]
   prerequisites      OutcomeDependency[]      @relation("DependentOutcome")
@@ -455,15 +523,15 @@ model Outcome {
   @@map("outcomes")
 }
 
-model OutcomeDepartment {
-  outcomeId    String     @map("outcome_id") @db.Uuid
-  departmentId String     @map("department_id") @db.Uuid
-  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
-  outcome      Outcome    @relation(fields: [outcomeId], references: [id], onDelete: Cascade)
-  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+model OutcomeVenture {
+  outcomeId String   @map("outcome_id") @db.Uuid
+  ventureId String   @map("department_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  outcome   Outcome  @relation(fields: [outcomeId], references: [id], onDelete: Cascade)
+  venture   Venture  @relation(fields: [ventureId], references: [id], onDelete: Restrict)
 
-  @@id([outcomeId, departmentId])
-  @@index([departmentId])
+  @@id([outcomeId, ventureId])
+  @@index([ventureId])
   @@map("outcome_departments")
 }
 
@@ -838,4 +906,101 @@ model ProjectVaultAuditEvent {
   @@index([projectId, createdAt, id])
   @@index([actorMemberId])
   @@map("project_vault_audit_events")
+}
+
+enum VentureStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+model VentureMembership {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ventureId   String    @map("venture_id") @db.Uuid
+  memberId    String    @map("member_id") @db.Uuid
+  founder     Boolean   @default(false)
+  roles       String[]  @default([])
+  permissions String[]  @default([])
+  joinedAt    DateTime  @default(now()) @map("joined_at") @db.Timestamptz(6)
+  endedAt     DateTime? @map("ended_at") @db.Timestamptz(6)
+  venture     Venture   @relation(fields: [ventureId], references: [id], onDelete: Restrict)
+  member      Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([ventureId, memberId])
+  @@index([memberId, endedAt])
+  @@map("venture_memberships")
+}
+
+model VentureAuditEvent {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ventureId     String   @map("venture_id") @db.Uuid
+  actorMemberId String?  @map("actor_member_id") @db.Uuid
+  action        String
+  metadata      Json
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  venture       Venture  @relation(fields: [ventureId], references: [id], onDelete: Restrict)
+  actor         Member?  @relation(fields: [actorMemberId], references: [id], onDelete: Restrict)
+
+  @@index([ventureId, createdAt])
+  @@map("venture_audit_events")
+}
+
+model FinancialEvidence {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ ventureId String @map("venture_id") @db.Uuid
+ uploaderId String @map("uploader_id") @db.Uuid
+ path String
+ name String
+ hash String
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ @@unique([ventureId, hash])
+ @@map("financial_evidence")
+}
+model FinancialTransaction {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ ventureId String @map("venture_id") @db.Uuid
+ requestId String @map("request_id") @db.Uuid
+ actorId String @map("actor_id") @db.Uuid
+ memberId String? @map("member_id") @db.Uuid
+ kind String
+ amount Decimal @db.Decimal(16,2)
+ walletDelta Decimal @map("wallet_delta") @db.Decimal(16,2)
+ paymentMethod String? @map("payment_method")
+ category String?
+ revision Int @default(0)
+ description String
+ reference String
+ referenceKey String @map("reference_key")
+ evidenceId String? @map("evidence_id") @db.Uuid
+ sourceId String? @map("source_id") @db.Uuid
+ transferId String? @map("transfer_id") @db.Uuid
+ occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ reversedAt DateTime? @map("reversed_at") @db.Timestamptz(6)
+ @@unique([ventureId, requestId])
+ @@index([ventureId, createdAt])
+ @@map("financial_transactions")
+}
+model CashClaim {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ transactionId String @unique @map("transaction_id") @db.Uuid
+ ventureId String @map("venture_id") @db.Uuid
+ memberId String @map("member_id") @db.Uuid
+ reviewerIds String[] @map("reviewer_ids") @db.Uuid
+ status String @default("PENDING")
+ reviewerId String? @map("reviewer_id") @db.Uuid
+ decisionReason String? @map("decision_reason")
+ decidedAt DateTime? @map("decided_at") @db.Timestamptz(6)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ @@index([ventureId, status])
+ @@map("cash_claims")
+}
+model CashContribution {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ transactionId String @unique @map("transaction_id") @db.Uuid
+ ventureId String @map("venture_id") @db.Uuid
+ memberId String @map("member_id") @db.Uuid
+ credits Decimal @db.Decimal(24,2)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ @@index([ventureId, memberId])
+ @@map("cash_contributions")
 }

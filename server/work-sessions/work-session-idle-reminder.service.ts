@@ -55,7 +55,7 @@ export class WorkSessionIdleReminderService {
       where: {
         status: 'OPEN',
         timeOut: null,
-        timeIn: { gte: stillValidFrom },
+        AND: [{ OR: [{ timeIn: { gte: stillValidFrom } }, { continuedAt: { gte: stillValidFrom } }] }],
         idleRemindedAt: null,
         OR: [
           { lastActivityAt: { lte: cutoff } },

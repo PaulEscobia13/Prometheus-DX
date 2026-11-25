@@ -14,9 +14,10 @@ describe('WorkSessionsController', () => {
     const controller = new WorkSessionsController(service, idleService);
     const member = { id: '11111111-1111-4111-8111-111111111111' } as Member;
 
-    controller.timeIn(member);
+    const input = { ventureId: '22222222-2222-4222-8222-222222222222', projectId: null, acknowledgeReviews: true };
+    controller.timeIn(member, input);
 
-    expect(timeIn).toHaveBeenCalledWith(member);
+    expect(timeIn).toHaveBeenCalledWith(member, input);
   });
 
   it('passes the signed-in member to the shared history authorization check', () => {

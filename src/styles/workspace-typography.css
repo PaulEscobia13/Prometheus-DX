@@ -11,39 +11,72 @@
 ) {
   --workspace-font-heading: Georgia, 'Times New Roman', serif;
   --workspace-font-body: Arial, Helvetica, sans-serif;
-  --workspace-font-label: 'Courier New', Courier, monospace;
+  --workspace-font-label: Arial, Helvetica, sans-serif;
   font-family: var(--workspace-font-body);
 }
 
 /* Feature CSS can load after the shell; headings keep the editorial typeface. */
 :is(
-  .workspace-shell,
-  .projects-dialog-backdrop,
-  .registry-dialog-backdrop,
-  .visiwork-members-modal-backdrop
-) :is(h1, h2, h3, h4, h5, h6) {
+    .workspace-shell,
+    .projects-dialog-backdrop,
+    .registry-dialog-backdrop,
+    .visiwork-members-modal-backdrop
+  )
+  :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--workspace-font-heading) !important;
 }
 
-.workspace-shell :is(
-  .shell-brand strong,
-  .home-summary-card > strong,
-  .reports-metric-card > strong,
-  .reports-pipeline-cell strong
-) {
+.workspace-shell
+  :is(
+    .shell-brand strong,
+    .home-summary-card > strong,
+    .reports-metric-card > strong,
+    .reports-pipeline-cell strong
+  ) {
   font-family: var(--workspace-font-heading);
 }
 
-.workspace-shell :is(
-  .page-kicker,
-  .shell-brand span,
-  .member-avatar,
-  .profile-settings-eyebrow
-) {
+.workspace-shell
+  :is(
+    .page-kicker,
+    .shell-brand span,
+    .member-avatar,
+    .profile-settings-eyebrow
+  ) {
   font-family: var(--workspace-font-label);
 }
 
 /* This tiny group heading functions as an uppercase label, not a page title. */
 .workspace-shell .home-project-group-heading h3 {
   font-family: var(--workspace-font-label) !important;
+}
+
+/* Readable across Windows/macOS and responsive to browser text preferences.
+   Form controls use body text even when nested inside uppercase labels. */
+:is(
+  .workspace-shell,
+  .projects-dialog-backdrop,
+  .registry-dialog-backdrop,
+  .visiwork-members-modal-backdrop
+) {
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+:is(
+    .workspace-shell,
+    .projects-dialog-backdrop,
+    .registry-dialog-backdrop,
+    .visiwork-members-modal-backdrop
+  )
+  :is(input, select, textarea) {
+  font-family: var(--workspace-font-body) !important;
+  font-size: var(--type-control) !important;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+:is(.vw-add-project-title, .venture-project-dialog h3) {
+  font-size: 1.125rem !important;
+  line-height: 1.35;
 }
